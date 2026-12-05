@@ -33,7 +33,7 @@
   "window_count": 2,
   "anchor_frame": 1180191,
   "facade_pairs": 38512,
-  "point_size": 7,
+  "point_size": 4.5,
   "matched": 42292,
   "default_roi": "facade_mask",
   "camera_track": {
