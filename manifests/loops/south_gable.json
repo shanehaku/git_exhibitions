@@ -1,0 +1,342 @@
+{
+  "exhibit_id": "south_gable",
+  "split_left": "camera",
+  "identity": {
+    "verified": true
+  },
+  "capabilities": {
+    "point_morph": true
+  },
+  "window": 5,
+  "neighbor": 6,
+  "count": 184866,
+  "frames": [
+    1180183,
+    1180184,
+    1180185,
+    1180186,
+    1180187,
+    1180188,
+    1180189,
+    1180190,
+    1180191,
+    1180191,
+    1180192,
+    1180193,
+    1180195,
+    1180196,
+    1180197,
+    1180198,
+    1180199,
+    1180200
+  ],
+  "window_count": 2,
+  "anchor_frame": 1180191,
+  "facade_pairs": 38512,
+  "point_size": 7,
+  "matched": 42292,
+  "default_roi": "facade_mask",
+  "camera_track": {
+    "label": "P1180191",
+    "pre": {
+      "rotation": [
+        -0.35992359270768715,
+        0.6841389844635243,
+        0.017998264676247735,
+        -0.6341016636299357
+      ],
+      "scale": 1.8281304239289593,
+      "pivot": [
+        5.032612642323659,
+        1.3098167950547916,
+        0.01733528010438201
+      ],
+      "center": [
+        5.032612642323659,
+        1.3098167950547916,
+        0.01733528010438201
+      ]
+    },
+    "go": {
+      "rotation": [
+        0.36730025196556226,
+        -0.6421890085830388,
+        -0.009488615425765703,
+        0.6727508962004213
+      ],
+      "scale": 1.8211662242329565,
+      "pivot": [
+        5.145290911612084,
+        1.4991899831100477,
+        -0.2806800766848183
+      ],
+      "center": [
+        5.145290911612084,
+        1.4991899831100477,
+        -0.2806800766848183
+      ]
+    }
+  },
+  "saved_camera": {
+    "position": [
+      11.972900510702534,
+      2.5310556142061893,
+      -0.6359445117008087
+    ],
+    "target": [
+      3.8291179729439078,
+      0.7115680306083437,
+      -0.5223047665142192
+    ],
+    "up": [
+      0.1784652858436028,
+      -0.8316310076227166,
+      -0.5258707150138582
+    ],
+    "fov": 3.3508476995640177,
+    "zoom": 1,
+    "near": 0.0008345336606803533,
+    "far": 8345.336606803534
+  },
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "PreLC",
+      "geometry": {
+        "path": "data/loops/south_gable/pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 184866,
+        "bytes": 2218392,
+        "bounds": [
+          [
+            1.8263059854507446,
+            -0.38111239671707153,
+            -1.3926869630813599
+          ],
+          [
+            4.407521724700928,
+            1.7115432024002075,
+            0.9700856804847717
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "attributes": {
+        "seam_gap": {
+          "path": "data/loops/south_gable/pre_seam.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 184866,
+          "bytes": 739464,
+          "bounds": [
+            -1.0,
+            0.18704910576343536
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "camera",
+      "label": "Naive per-frame GO",
+      "geometry": {
+        "path": "data/loops/south_gable/camera.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 184866,
+        "bytes": 2218392,
+        "bounds": [
+          [
+            2.058328866958618,
+            -0.32833531498908997,
+            -1.4753820896148682
+          ],
+          [
+            4.607582092285156,
+            1.7919604778289795,
+            0.8275926113128662
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "attributes": {
+        "seam_gap": {
+          "path": "data/loops/south_gable/camera_seam.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 184866,
+          "bytes": 739464,
+          "bounds": [
+            -1.0,
+            0.18961326777935028
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "k",
+      "label": "Ours",
+      "geometry": {
+        "path": "data/loops/south_gable/k.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 184866,
+        "bytes": 2218392,
+        "bounds": [
+          [
+            2.0583178997039795,
+            -0.33207574486732483,
+            -1.46912682056427
+          ],
+          [
+            4.607840061187744,
+            1.7935587167739868,
+            0.8305786848068237
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "attributes": {
+        "seam_gap": {
+          "path": "data/loops/south_gable/k_seam.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 184866,
+          "bytes": 739464,
+          "bounds": [
+            -1.0,
+            0.19255471229553223
+          ],
+          "lod": "fixed"
+        }
+      }
+    }
+  ],
+  "attributes": {
+    "frame": {
+      "path": "data/loops/south_gable/frame.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 184866,
+      "bytes": 184866,
+      "bounds": [
+        0,
+        17
+      ],
+      "lod": "fixed"
+    },
+    "uv": {
+      "path": "data/loops/south_gable/uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 4,
+      "count": 184866,
+      "bytes": 739464,
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          444,
+          332
+        ]
+      ],
+      "lod": "fixed"
+    },
+    "layer": {
+      "path": "data/loops/south_gable/layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 184866,
+      "bytes": 184866,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "rgb": {
+      "path": "data/loops/south_gable/rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 3,
+      "count": 184866,
+      "bytes": 554598,
+      "bounds": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "lod": "fixed"
+    },
+    "lambda": {
+      "path": "data/loops/south_gable/lambda.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "stride": 4,
+      "count": 184866,
+      "bytes": 739464,
+      "bounds": [
+        0.0014708726666867733,
+        0.9997512698173523
+      ],
+      "lod": "fixed"
+    },
+    "seam_mask": {
+      "path": "data/loops/south_gable/seam_mask.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 184866,
+      "bytes": 184866,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "facade_mask": {
+      "path": "data/loops/south_gable/facade_mask.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 184866,
+      "bytes": 184866,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    }
+  },
+  "loop_count": 1,
+  "reprojection_px": [
+    0.3732298417097245,
+    3.2560990471101854,
+    8.075468327695576
+  ],
+  "color_scales": {
+    "seam_gap": [
+      0,
+      0.04142031000868376
+    ]
+  }
+}

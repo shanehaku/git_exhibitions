@@ -1,0 +1,8 @@
+#pointSize{display:block;width:min(100%,145px);accent-color:#345747}#pointValue{font-variant-numeric:tabular-nums}#reset{white-space:nowrap}
+.view-scope{display:flex;gap:4px;padding:8px 12px;background:#1b303a}
+.view-scope label{position:relative;cursor:pointer}
+.view-scope input{position:absolute;opacity:0;width:1px;height:1px}
+.view-scope span{display:block;padding:6px 12px;border:1px solid #728580;border-radius:5px;color:#dce7df;font-size:13px}
+.view-scope input:checked+span{background:#d7eca8;border-color:#d7eca8;color:#1b303a;font-weight:700}
+.view-scope input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){header nav{flex-wrap:wrap}.toolbar{align-items:flex-end}}

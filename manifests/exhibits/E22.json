@@ -1,0 +1,861 @@
+{
+  "exhibit_id": "E22",
+  "title": "日光磚牆 · GT 輔助閉環",
+  "question": "套用迴圈閉合後，兩窗觀測的建築表面相隔多遠？",
+  "slide_refs": [],
+  "source_refs": [
+    "outputs/scale_pose_reliability_v11/prospective/2024-03-12-keble-college-05/production/runtime_graph_states/prepared/current_lc_input.pt",
+    "outputs/scale_pose_reliability_v11/prospective/2024-03-12-keble-college-05/production/runtime_graph_states/baseline/report/rigid_style_knode_graph.json",
+    "git_exbitions/prep/pose_lc_audit_05_nodes.npy"
+  ],
+  "dataset": "Oxford Spires",
+  "scene": "Keble-05",
+  "status": "ready_interactive",
+  "run_group": "Keble-05 GT-assisted LC diagnostic",
+  "graph_version": "135 nodes · GT-assisted loop measurements",
+  "lineage": "保留原始 PreLC、非閉環約束及 λ，依 cam0 GT 改寫八條閉環量測後重算 GO、K3。",
+  "units": "共同圖域單位",
+  "axis_convention": "原圖域 XYZ",
+  "coordinate_frame_id": "Keble_05_frozen_anchor_node0",
+  "display_transform": {
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "order": "row-major",
+    "direction": "graph to display, homogeneous column vectors",
+    "origin": [
+      0,
+      0,
+      0
+    ]
+  },
+  "identity": {
+    "namespace": "sequence / occurrence / native UV",
+    "verified": true,
+    "id_table": "見 attributes 的 window、source、u、v 陣列，同一列跨方法身份不變"
+  },
+  "evaluation_reference": null,
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "PreLC",
+      "geometry": {
+        "path": "data/E22/pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 237660,
+        "bytes": 2851920,
+        "bounds": [
+          [
+            1.3464255332946777,
+            -2.0636563301086426,
+            -2.1883630752563477
+          ],
+          [
+            7.6998419761657715,
+            2.009734869003296,
+            3.752645492553711
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "precomputed": true,
+      "pre_reference": "pre",
+      "available_attributes": [
+        "frame",
+        "rgb",
+        "u",
+        "v",
+        "lambda",
+        "trial_crop",
+        "within_mask",
+        "within_layer"
+      ],
+      "attributes": {
+        "seam_gap": {
+          "path": "data/E22/pre_seam_gap.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 237660,
+          "bytes": 950640,
+          "bounds": [
+            -1.0,
+            0.24542701244354248
+          ],
+          "lod": "fixed"
+        },
+        "survey_error": {
+          "path": "data/E22/pre_survey_error.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 237660,
+          "bytes": 950640,
+          "bounds": [
+            -1.0,
+            3.5645077228546143
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "camera",
+      "label": "Naive per-frame GO",
+      "geometry": {
+        "path": "data/E22/camera.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 237660,
+        "bytes": 2851920,
+        "bounds": [
+          [
+            1.0294941663742065,
+            -3.087580919265747,
+            -1.5666606426239014
+          ],
+          [
+            10.693796157836914,
+            1.9102147817611694,
+            4.647988319396973
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "precomputed": true,
+      "pre_reference": "pre",
+      "available_attributes": [
+        "frame",
+        "rgb",
+        "u",
+        "v",
+        "lambda",
+        "trial_crop",
+        "within_mask",
+        "within_layer"
+      ],
+      "attributes": {
+        "seam_gap": {
+          "path": "data/E22/camera_seam_gap.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 237660,
+          "bytes": 950640,
+          "bounds": [
+            -1.0,
+            0.32255274057388306
+          ],
+          "lod": "fixed"
+        },
+        "survey_error": {
+          "path": "data/E22/camera_survey_error.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 237660,
+          "bytes": 950640,
+          "bounds": [
+            -1.0,
+            3.6316375732421875
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "k",
+      "label": "Ours",
+      "geometry": {
+        "path": "data/E22/k.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 237660,
+        "bytes": 2851920,
+        "bounds": [
+          [
+            1.0304185152053833,
+            -3.088104248046875,
+            -1.5666937828063965
+          ],
+          [
+            10.686173439025879,
+            1.9102318286895752,
+            4.647275924682617
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "precomputed": true,
+      "pre_reference": "pre",
+      "available_attributes": [
+        "frame",
+        "rgb",
+        "u",
+        "v",
+        "lambda",
+        "trial_crop",
+        "within_mask",
+        "within_layer"
+      ],
+      "attributes": {
+        "seam_gap": {
+          "path": "data/E22/k_seam_gap.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 237660,
+          "bytes": 950640,
+          "bounds": [
+            -1.0,
+            0.3333283066749573
+          ],
+          "lod": "fixed"
+        },
+        "survey_error": {
+          "path": "data/E22/k_survey_error.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 237660,
+          "bytes": 950640,
+          "bounds": [
+            -1.0,
+            3.63236141204834
+          ],
+          "lod": "fixed"
+        }
+      }
+    }
+  ],
+  "features": [],
+  "attributes": {
+    "frame": {
+      "path": "data/E22/frame.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 2,
+      "count": 237660,
+      "bytes": 475320,
+      "bounds": [
+        0,
+        49
+      ],
+      "lod": "fixed"
+    },
+    "rgb": {
+      "path": "data/E22/rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 3,
+      "count": 237660,
+      "bytes": 712980,
+      "bounds": [
+        [
+          17,
+          17,
+          14
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "lod": "fixed"
+    },
+    "u": {
+      "path": "data/E22/u.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 2,
+      "count": 237660,
+      "bytes": 475320,
+      "bounds": [
+        0,
+        570
+      ],
+      "lod": "fixed"
+    },
+    "v": {
+      "path": "data/E22/v.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 2,
+      "count": 237660,
+      "bytes": 475320,
+      "bounds": [
+        0,
+        432
+      ],
+      "lod": "fixed"
+    },
+    "lambda": {
+      "path": "data/E22/lambda.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "stride": 4,
+      "count": 237660,
+      "bytes": 950640,
+      "bounds": [
+        0.00046440461301244795,
+        0.9993449449539185
+      ],
+      "lod": "fixed"
+    },
+    "trial_crop": {
+      "path": "data/E22/trial_crop.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 237660,
+      "bytes": 237660,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "within_mask": {
+      "path": "data/E22/within_mask.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 237660,
+      "bytes": 237660,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "within_layer": {
+      "path": "data/E22/within_layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 237660,
+      "bytes": 237660,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "seam_mask": {
+      "path": "data/E22/seam_mask.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 237660,
+      "bytes": 237660,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "layer": {
+      "path": "data/E22/layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 237660,
+      "bytes": 237660,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "layer_mask": {
+      "path": "data/E22/layer_mask.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 237660,
+      "bytes": 237660,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    }
+  },
+  "overlays": [],
+  "metrics": [],
+  "populations": [],
+  "figures": [
+    {
+      "path": "figures/E22/boundary.jpg",
+      "caption": "實拍與比較區域"
+    }
+  ],
+  "missing": [],
+  "findings": [],
+  "default_comparison": "single",
+  "view_presets": [
+    "全圖",
+    "見證點"
+  ],
+  "site_label": "Oxford Spires · Keble-05",
+  "trial": true,
+  "local_focus": true,
+  "default_color": "layer",
+  "split_left": "camera",
+  "default_target": "k",
+  "summary": {
+    "points": 237660,
+    "frames": [
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911,
+      911,
+      912,
+      913,
+      914,
+      915,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922,
+      923,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935
+    ]
+  },
+  "windows": [
+    37,
+    38
+  ],
+  "layer_labels": [
+    "W37",
+    "W38"
+  ],
+  "site_credit": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset",
+  "credit": "Oxford Spires · Oxford Robotics Institute",
+  "detail": "注意日光磚牆與窗框，兩窗的重影沿牆面延伸。",
+  "camera_track": {
+    "label": "RGB 911 · W37 · source 948",
+    "pre": {
+      "center": [
+        5.8227801370854975,
+        1.1365252048867294,
+        -0.3264777540423004
+      ],
+      "pivot": [
+        6.164910525832655,
+        0.7094051243954778,
+        0.1902221590847598
+      ],
+      "rotation": [
+        0.19292935925010551,
+        -0.08470297712002053,
+        -0.03483627698419672,
+        0.976928913387371
+      ],
+      "scale": 0.8190143930743241
+    },
+    "go": {
+      "center": [
+        7.928373330287132,
+        0.7146711967551572,
+        0.5404831693437977
+      ],
+      "pivot": [
+        8.068177870685298,
+        0.08152459475865592,
+        1.2471654937548617
+      ],
+      "rotation": [
+        0.2295340487934902,
+        -0.2531141472814788,
+        -0.06229176488262041,
+        0.937745746414371
+      ],
+      "scale": 1.043654928912645
+    }
+  },
+  "capabilities": {
+    "state_switch": true,
+    "linked_camera": true,
+    "point_morph": true,
+    "displacement": true,
+    "solver_replay": false,
+    "method_replay": false,
+    "gt_overlay": false
+  },
+  "pairs": {
+    "path": "data/E22/seam_witness.bin",
+    "dtype": "uint32",
+    "endianness": "little",
+    "stride": 8,
+    "count": 24,
+    "bytes": 192,
+    "bounds": [
+      [
+        115279,
+        128333
+      ],
+      [
+        125086,
+        137639
+      ]
+    ],
+    "lod": "fixed"
+  },
+  "color_scales": {
+    "seam_gap": [
+      0,
+      0.06637
+    ],
+    "survey_error": [
+      0,
+      0.47
+    ]
+  },
+  "evidence": {
+    "n": 9008,
+    "median": [
+      0.007139197516191539,
+      0.026684420284023135,
+      0.047703237476180396
+    ],
+    "broad": 28,
+    "qualified_tiles": 72,
+    "affected_tiles": 0,
+    "image_box": [
+      344,
+      63,
+      551,
+      240
+    ],
+    "source_frames": [
+      24,
+      25
+    ],
+    "anchor_rgb": 911,
+    "original_occurrences": 50
+  },
+  "trial_rows": [
+    [
+      "接縫中位數／相機至表面距離",
+      "0.7% → 2.7% → 4.8%（PreLC／GO／Ours）"
+    ],
+    [
+      "GO 後大範圍拉開",
+      "28／9,008 對增加逾 2.5 個百分點，覆蓋 0／72 個合格區塊。"
+    ]
+  ],
+  "hot_view": {
+    "target": [
+      7.799087546938874,
+      -0.19064621241168594,
+      1.3105090676049909
+    ],
+    "up": [
+      0.0340173391277767,
+      -0.9126994082419508,
+      -0.40721322526835885
+    ],
+    "eye_direction": [
+      -0.4955170149790065,
+      0.3384403503197619,
+      -0.7999506341904683
+    ],
+    "span": [
+      1.2478299457480002,
+      1.2715039593312742
+    ],
+    "distance": 7.629023755987646
+  },
+  "seam_view": {
+    "target": [
+      7.799087546938874,
+      -0.19064621241168594,
+      1.3105090676049909
+    ],
+    "up": [
+      0.0340173391277767,
+      -0.9126994082419508,
+      -0.40721322526835885
+    ],
+    "eye_direction": [
+      -0.4955170149790065,
+      0.3384403503197619,
+      -0.7999506341904683
+    ],
+    "span": [
+      1.2478299457480002,
+      1.2715039593312742
+    ],
+    "distance": 7.629023755987646
+  },
+  "within_pairs": {
+    "path": "data/E22/within_pairs.bin",
+    "dtype": "uint32",
+    "endianness": "little",
+    "stride": 8,
+    "count": 361,
+    "bytes": 2888,
+    "bounds": [
+      [
+        115319,
+        94005
+      ],
+      [
+        124926,
+        100516
+      ]
+    ],
+    "lod": "fixed"
+  },
+  "within": {
+    "frames": [
+      911,
+      907
+    ],
+    "pairs": 361,
+    "tiles": 53,
+    "p50": [
+      0.01503930238076741,
+      0.01827638100185974,
+      0.014471793125708562
+    ],
+    "go_worse": 0,
+    "k_closer": 0
+  },
+  "within_labels": [
+    "RGB 911",
+    "RGB 907"
+  ],
+  "within_view": {
+    "target": [
+      7.77736779299618,
+      0.05517155715489186,
+      1.3864852578418563
+    ],
+    "up": [
+      -0.06670905161554397,
+      -0.916931136968284,
+      -0.3934300350641836
+    ],
+    "eye_direction": [
+      -0.6590950238220956,
+      -0.25553846557007837,
+      0.7073145284716279
+    ],
+    "span": [
+      0.40347222885276096,
+      0.7579758440802964
+    ],
+    "distance": 3.0319033763211856
+  },
+  "within_rows": [
+    [
+      "相同局部的間距／相機至表面距離",
+      "1.5% → 1.8% → 1.4%（PreLC／GO／Ours）"
+    ],
+    [
+      "跨影格影像追蹤",
+      "361 對，分布於 53 個 24 × 24 像素區塊。"
+    ]
+  ],
+  "presentation": {
+    "target": [
+      7.220842621706699,
+      0.15726987139618215,
+      0.8457288909035924
+    ],
+    "up": [
+      -0.03651917631753892,
+      -0.7482296969401866,
+      -0.6624338988743594
+    ],
+    "eye_direction": [
+      -0.14228379061097662,
+      0.660015910647633,
+      -0.7376546079442245
+    ],
+    "span": [
+      7.033384489421221,
+      2.027365014021861
+    ],
+    "distance": 28.133537957684883
+  },
+  "within_photo": "figures/E22/within.jpg",
+  "anchor_pose": {
+    "pre": [
+      [
+        0.80527422956021,
+        0.028979352058447407,
+        -0.1465544412268339,
+        5.8227801370854975
+      ],
+      [
+        -0.08251282078497921,
+        0.7560546329643439,
+        -0.30389776086464804,
+        1.1365252048867294
+      ],
+      [
+        0.12453605789863434,
+        0.31356816709138435,
+        0.7462935672571708,
+        -0.3264777540423004
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera": [
+      [
+        0.9018283797073964,
+        0.0006589991223468153,
+        -0.5252825472687983,
+        7.928373330287132
+      ],
+      [
+        -0.243194867416402,
+        0.9255814694499626,
+        -0.41636960092948155,
+        0.7146711967551572
+      ],
+      [
+        0.4655929528094574,
+        0.48219520974182883,
+        0.7999579701989084,
+        0.5404831693437977
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "rendered_texture": {
+    "shared": 36770,
+    "roi": 37024,
+    "common_self": 25624,
+    "first_other": [
+      19480,
+      20922,
+      19654
+    ],
+    "mae": [
+      30.23691415102911,
+      31.921031638110758,
+      32.96401051581884
+    ],
+    "substantial": [
+      19658,
+      20726,
+      21401
+    ],
+    "coverage": [
+      36850,
+      36801,
+      36808
+    ],
+    "images": [
+      "figures/E22/texture_original.png",
+      "figures/E22/texture_pre.png",
+      "figures/E22/texture_camera.png",
+      "figures/E22/texture_k.png"
+    ]
+  },
+  "survey_note": "RGB 911 · 位姿補償雷射光學 Z 誤差 · 掃描時間差 -1.35 秒 · 留出格 404 列",
+  "laser_audit": {
+    "scan": "cloud_1710258114_262761382.pcd",
+    "delta_s": -1.3499877452850342,
+    "scale": 9.071115607719515,
+    "fit": 195,
+    "held": 404,
+    "median_m": [
+      0.07658663392066956,
+      0.07180175185203552,
+      0.08333118259906769
+    ],
+    "limit": "單掃描由官方軌跡補償到照片時間，僅評估靜態表面。"
+  },
+  "view_audit": {
+    "candidate_count": 121,
+    "winner": 6,
+    "mean_capped_pixel_gap": [
+      1.3224833011627197,
+      1.3585431575775146,
+      1.283897042274475
+    ],
+    "raster": [
+      288,
+      302
+    ]
+  }
+}

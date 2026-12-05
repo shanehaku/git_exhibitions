@@ -1,0 +1,999 @@
+{
+  "exhibit_id": "E15",
+  "title": "Keble-05 · 日光磚牆變形",
+  "question": "早晚支援交錯時，K3 如何改變相鄰點？",
+  "slide_refs": [],
+  "source_refs": [
+    "outputs/scale_pose_reliability_v11/prospective/2024-03-12-keble-college-05/production/runtime_graph_states/baseline/report/rigid_style_knode_graph.json",
+    "outputs/scale_pose_reliability_v11/prospective/2024-03-12-keble-college-05/production/runtime_graph_states/prepared/current_lc_input.pt",
+    "git_exbitions/prep/reference_oxford/05/cloud_1710258114_262761382.pcd",
+    "git_exbitions/prep/reference_oxford/05/gt-tum.txt",
+    "sensor_rect.yaml"
+  ],
+  "dataset": "Oxford Spires",
+  "scene": "Keble-05",
+  "status": "ready_interactive",
+  "run_group": "Keble-05 · frozen runtime baseline",
+  "graph_version": "Keble-05 · 135 nodes / 142 edges",
+  "lineage": "Keble-05 保存的圖解；在同一圖解重播 Camera GO、K3。",
+  "units": "共同圖域單位",
+  "axis_convention": "保留 E11 原始 XYZ；未標定地理軸向",
+  "coordinate_frame_id": "Keble05_frozen_anchor_node0",
+  "display_transform": {
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "order": "row-major",
+    "direction": "graph to display, homogeneous column vectors",
+    "origin": [
+      0,
+      0,
+      0
+    ]
+  },
+  "identity": {
+    "namespace": "E11 / window / prediction occurrence / native UV",
+    "verified": true,
+    "id_table": "見 attributes 的 window、source、u、v 陣列，同一列跨方法身份不變"
+  },
+  "evaluation_reference": "RGB 911 · 位姿補償雷射光學 Z 誤差 · 掃描時間差 -1.35 秒 · 留出格 588 列。僅作離線評估。",
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "pre-LC",
+      "geometry": {
+        "path": "data/E15/pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 289774,
+        "bytes": 3477288,
+        "bounds": [
+          [
+            3.5243406295776367,
+            -0.37273234128952026,
+            -2.189892053604126
+          ],
+          [
+            7.7064208984375,
+            2.009610414505005,
+            1.7573654651641846
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "precomputed": true,
+      "pre_reference": "pre",
+      "available_attributes": [],
+      "attributes": {
+        "survey_error": {
+          "path": "data/E15/pre_survey_error.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 289774,
+          "bytes": 1159096,
+          "bounds": [
+            -1.0,
+            3.379801034927368
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "camera",
+      "label": "Camera GO",
+      "geometry": {
+        "path": "data/E15/camera.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 289774,
+        "bytes": 3477288,
+        "bounds": [
+          [
+            5.051497459411621,
+            -0.9309943318367004,
+            -1.724855899810791
+          ],
+          [
+            10.530527114868164,
+            2.0169408321380615,
+            2.340686082839966
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "precomputed": true,
+      "pre_reference": "pre",
+      "available_attributes": [],
+      "attributes": {
+        "survey_error": {
+          "path": "data/E15/camera_survey_error.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 289774,
+          "bytes": 1159096,
+          "bounds": [
+            -1.0,
+            3.3798017501831055
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "k",
+      "label": "Ours",
+      "geometry": {
+        "path": "data/E15/k.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 289774,
+        "bytes": 3477288,
+        "bounds": [
+          [
+            5.026569366455078,
+            -0.8606235384941101,
+            -1.7247328758239746
+          ],
+          [
+            10.53118896484375,
+            2.016948938369751,
+            2.3106820583343506
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "precomputed": true,
+      "pre_reference": "pre",
+      "available_attributes": [],
+      "attributes": {
+        "survey_error": {
+          "path": "data/E15/k_survey_error.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 289774,
+          "bytes": 1159096,
+          "bounds": [
+            -1.0,
+            4.192589282989502
+          ],
+          "lod": "fixed"
+        }
+      }
+    }
+  ],
+  "features": [],
+  "attributes": {
+    "rgb": {
+      "path": "data/E15/rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 3,
+      "count": 289774,
+      "bytes": 869322,
+      "bounds": [
+        [
+          18,
+          16,
+          16
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "lod": "fixed"
+    },
+    "source": {
+      "path": "data/E15/source.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 2,
+      "count": 289774,
+      "bytes": 579548,
+      "bounds": [
+        924,
+        948
+      ],
+      "lod": "fixed"
+    },
+    "frame": {
+      "path": "data/E15/frame.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 289774,
+      "bytes": 289774,
+      "bounds": [
+        0,
+        24
+      ],
+      "lod": "fixed"
+    },
+    "u": {
+      "path": "data/E15/u.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 2,
+      "count": 289774,
+      "bytes": 579548,
+      "bounds": [
+        0,
+        572
+      ],
+      "lod": "fixed"
+    },
+    "v": {
+      "path": "data/E15/v.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 2,
+      "count": 289774,
+      "bytes": 579548,
+      "bounds": [
+        0,
+        432
+      ],
+      "lod": "fixed"
+    },
+    "lambda": {
+      "path": "data/E15/lambda.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "stride": 4,
+      "count": 289774,
+      "bytes": 1159096,
+      "bounds": [
+        0.0004676769603975117,
+        0.9966556429862976
+      ],
+      "lod": "fixed"
+    },
+    "hotspot": {
+      "path": "data/E15/hotspot.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 289774,
+      "bytes": 289774,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "gradient": {
+      "path": "data/E15/gradient.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "stride": 4,
+      "count": 289774,
+      "bytes": 1159096,
+      "bounds": [
+        0.0,
+        0.07826613634824753
+      ],
+      "lod": "fixed"
+    },
+    "strain": {
+      "path": "data/E15/strain.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "stride": 4,
+      "count": 289774,
+      "bytes": 1159096,
+      "bounds": [
+        0.0,
+        2.8172495365142822
+      ],
+      "lod": "fixed"
+    },
+    "layer": {
+      "path": "data/E15/layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 289774,
+      "bytes": 289774,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "layer_mask": {
+      "path": "data/E15/layer_mask.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 289774,
+      "bytes": 289774,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    }
+  },
+  "overlays": [],
+  "metrics": [],
+  "populations": [],
+  "figures": [
+    {
+      "path": "figures/E15/rgb_887.jpg",
+      "rgb": 887,
+      "caption": "RGB 887"
+    },
+    {
+      "path": "figures/E15/rgb_888.jpg",
+      "rgb": 888,
+      "caption": "RGB 888"
+    },
+    {
+      "path": "figures/E15/rgb_889.jpg",
+      "rgb": 889,
+      "caption": "RGB 889"
+    },
+    {
+      "path": "figures/E15/rgb_890.jpg",
+      "rgb": 890,
+      "caption": "RGB 890"
+    },
+    {
+      "path": "figures/E15/rgb_891.jpg",
+      "rgb": 891,
+      "caption": "RGB 891"
+    },
+    {
+      "path": "figures/E15/rgb_892.jpg",
+      "rgb": 892,
+      "caption": "RGB 892"
+    },
+    {
+      "path": "figures/E15/rgb_893.jpg",
+      "rgb": 893,
+      "caption": "RGB 893"
+    },
+    {
+      "path": "figures/E15/rgb_894.jpg",
+      "rgb": 894,
+      "caption": "RGB 894"
+    },
+    {
+      "path": "figures/E15/rgb_895.jpg",
+      "rgb": 895,
+      "caption": "RGB 895"
+    },
+    {
+      "path": "figures/E15/rgb_896.jpg",
+      "rgb": 896,
+      "caption": "RGB 896"
+    },
+    {
+      "path": "figures/E15/rgb_897.jpg",
+      "rgb": 897,
+      "caption": "RGB 897"
+    },
+    {
+      "path": "figures/E15/rgb_898.jpg",
+      "rgb": 898,
+      "caption": "RGB 898"
+    },
+    {
+      "path": "figures/E15/rgb_899.jpg",
+      "rgb": 899,
+      "caption": "RGB 899"
+    },
+    {
+      "path": "figures/E15/rgb_900.jpg",
+      "rgb": 900,
+      "caption": "RGB 900"
+    },
+    {
+      "path": "figures/E15/rgb_901.jpg",
+      "rgb": 901,
+      "caption": "RGB 901"
+    },
+    {
+      "path": "figures/E15/rgb_902.jpg",
+      "rgb": 902,
+      "caption": "RGB 902"
+    },
+    {
+      "path": "figures/E15/rgb_903.jpg",
+      "rgb": 903,
+      "caption": "RGB 903"
+    },
+    {
+      "path": "figures/E15/rgb_904.jpg",
+      "rgb": 904,
+      "caption": "RGB 904"
+    },
+    {
+      "path": "figures/E15/rgb_905.jpg",
+      "rgb": 905,
+      "caption": "RGB 905"
+    },
+    {
+      "path": "figures/E15/rgb_906.jpg",
+      "rgb": 906,
+      "caption": "RGB 906"
+    },
+    {
+      "path": "figures/E15/rgb_907.jpg",
+      "rgb": 907,
+      "caption": "RGB 907"
+    },
+    {
+      "path": "figures/E15/rgb_908.jpg",
+      "rgb": 908,
+      "caption": "RGB 908"
+    },
+    {
+      "path": "figures/E15/rgb_909.jpg",
+      "rgb": 909,
+      "caption": "RGB 909"
+    },
+    {
+      "path": "figures/E15/rgb_910.jpg",
+      "rgb": 910,
+      "caption": "RGB 910"
+    },
+    {
+      "path": "figures/E15/rgb_911.jpg",
+      "rgb": 911,
+      "caption": "RGB 911"
+    }
+  ],
+  "missing": [],
+  "findings": [],
+  "default_comparison": "single",
+  "view_presets": [
+    "全圖",
+    "見證點"
+  ],
+  "whole_window": true,
+  "windows": [
+    37
+  ],
+  "split_left": "camera",
+  "presentation": {
+    "target": [
+      7.537940005935369,
+      0.8014657273231336,
+      -0.27268776125453936
+    ],
+    "up": [
+      -0.021814987783150174,
+      -0.7679393311920717,
+      -0.6401509899361983
+    ],
+    "eye_direction": [
+      -0.11988270392881044,
+      0.63769263348349,
+      -0.760904884002993
+    ],
+    "span": [
+      5.733139427116269,
+      1.9432625926832794
+    ],
+    "distance": 22.932557708465076
+  },
+  "hot_view": {
+    "target": [
+      8.02132353668675,
+      0.22167104301273202,
+      0.941037813577036
+    ],
+    "up": [
+      -0.021814987783150174,
+      -0.7679393311920717,
+      -0.6401509899361983
+    ],
+    "eye_direction": [
+      -0.11988270392881044,
+      0.63769263348349,
+      -0.760904884002993
+    ],
+    "span": [
+      0.9030364507307008,
+      1.0786918059564325
+    ],
+    "distance": 4.31476722382573
+  },
+  "parts": [
+    {
+      "source": 924,
+      "rgb": 887,
+      "original": 203952,
+      "display": 12798
+    },
+    {
+      "source": 925,
+      "rgb": 888,
+      "original": 181627,
+      "display": 11385
+    },
+    {
+      "source": 926,
+      "rgb": 889,
+      "original": 186266,
+      "display": 11647
+    },
+    {
+      "source": 927,
+      "rgb": 890,
+      "original": 174781,
+      "display": 10918
+    },
+    {
+      "source": 928,
+      "rgb": 891,
+      "original": 178583,
+      "display": 11203
+    },
+    {
+      "source": 929,
+      "rgb": 892,
+      "original": 187408,
+      "display": 11714
+    },
+    {
+      "source": 930,
+      "rgb": 893,
+      "original": 192462,
+      "display": 12072
+    },
+    {
+      "source": 931,
+      "rgb": 894,
+      "original": 177280,
+      "display": 11088
+    },
+    {
+      "source": 932,
+      "rgb": 895,
+      "original": 173701,
+      "display": 10858
+    },
+    {
+      "source": 933,
+      "rgb": 896,
+      "original": 170637,
+      "display": 10674
+    },
+    {
+      "source": 934,
+      "rgb": 897,
+      "original": 173475,
+      "display": 10865
+    },
+    {
+      "source": 935,
+      "rgb": 898,
+      "original": 164475,
+      "display": 10329
+    },
+    {
+      "source": 936,
+      "rgb": 899,
+      "original": 155539,
+      "display": 9742
+    },
+    {
+      "source": 937,
+      "rgb": 900,
+      "original": 151203,
+      "display": 9486
+    },
+    {
+      "source": 938,
+      "rgb": 901,
+      "original": 146109,
+      "display": 9164
+    },
+    {
+      "source": 939,
+      "rgb": 902,
+      "original": 145950,
+      "display": 9159
+    },
+    {
+      "source": 940,
+      "rgb": 903,
+      "original": 161749,
+      "display": 10118
+    },
+    {
+      "source": 941,
+      "rgb": 904,
+      "original": 154261,
+      "display": 9670
+    },
+    {
+      "source": 942,
+      "rgb": 905,
+      "original": 138635,
+      "display": 8680
+    },
+    {
+      "source": 943,
+      "rgb": 906,
+      "original": 135899,
+      "display": 8524
+    },
+    {
+      "source": 944,
+      "rgb": 907,
+      "original": 146641,
+      "display": 9212
+    },
+    {
+      "source": 945,
+      "rgb": 908,
+      "original": 129084,
+      "display": 8070
+    },
+    {
+      "source": 946,
+      "rgb": 909,
+      "original": 144754,
+      "display": 9062
+    },
+    {
+      "source": 947,
+      "rgb": 910,
+      "original": 153573,
+      "display": 9626
+    },
+    {
+      "source": 948,
+      "rgb": 911,
+      "original": 167356,
+      "display": 43710
+    }
+  ],
+  "diagnosis": {
+    "edges": 64489,
+    "overlap_edges": 18317,
+    "p95": 0.9816211489873877,
+    "frozen_p95": 0.024051142222982057,
+    "p95_delta": 0.02167501635929716,
+    "witness": {
+      "uv": [
+        [
+          361,
+          149
+        ],
+        [
+          362,
+          149
+        ]
+      ],
+      "activation": [
+        0.4556167186721492,
+        0.5338828519125722
+      ],
+      "ratio": 2.817249542537635,
+      "frozen_ratio": 0.029395608013699892,
+      "activation_term": 2.799682223380732,
+      "nearest_support_over_unit": [
+        0.07814493315507433,
+        0.0924871392925048
+      ]
+    }
+  },
+  "box": [
+    348,
+    65,
+    551,
+    239
+  ],
+  "beta": [
+    0.0,
+    0.05960159275332155,
+    1.0
+  ],
+  "summary": {
+    "frames": [
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      893,
+      894,
+      895,
+      896,
+      897,
+      898,
+      899,
+      900,
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907,
+      908,
+      909,
+      910,
+      911
+    ],
+    "points": 289774,
+    "original": 4095400,
+    "source": 948,
+    "rgb": 911
+  },
+  "site_label": "Keble-05",
+  "capabilities": {
+    "state_switch": true,
+    "linked_camera": true,
+    "point_morph": true,
+    "displacement": true,
+    "solver_replay": false,
+    "method_replay": false,
+    "gt_overlay": false
+  },
+  "edges": {
+    "path": "data/E15/hot_edges.bin",
+    "dtype": "uint32",
+    "endianness": "little",
+    "stride": 8,
+    "count": 5431,
+    "bytes": 43448,
+    "bounds": [
+      [
+        246878,
+        246879
+      ],
+      [
+        282827,
+        283030
+      ]
+    ],
+    "lod": "fixed"
+  },
+  "color_scales": {
+    "gradient": [
+      0,
+      0.03
+    ],
+    "strain": [
+      0,
+      1
+    ],
+    "survey_error": [
+      0,
+      1.57
+    ]
+  },
+  "region_views": [
+    {
+      "rgb": 911,
+      "path": "figures/E15/field_911.jpg",
+      "caption": "RGB 911 的受影響網格",
+      "edges": 64489,
+      "large": 33348,
+      "caused": 32861,
+      "fraction": 0.5095597698832359,
+      "middle": 62502,
+      "overlap_caused": 10596,
+      "tiles": 71,
+      "affected_tiles": 69,
+      "connected_tiles": 69,
+      "cluster_edges": 63510,
+      "cluster_caused": 32733,
+      "p50": 0.2129025426929263,
+      "p95": 0.9816211489873877,
+      "frozen_p95": 0.024051142222982057
+    },
+    {
+      "rgb": 905,
+      "path": "figures/E15/field_905.jpg",
+      "caption": "RGB 905 的受影響網格",
+      "edges": 57173,
+      "large": 25071,
+      "caused": 24191,
+      "fraction": 0.423119304566841,
+      "middle": 54195,
+      "overlap_caused": 5185,
+      "tiles": 60,
+      "affected_tiles": 59,
+      "connected_tiles": 59,
+      "cluster_edges": 56008,
+      "cluster_caused": 23925,
+      "p50": 0.1568497837357845,
+      "p95": 0.7957681829682751,
+      "frozen_p95": 0.017521854732331164
+    }
+  ],
+  "regional": {
+    "edges": 64489,
+    "large": 33348,
+    "caused": 32861,
+    "fraction": 0.5095597698832359,
+    "middle": 62502,
+    "overlap_caused": 10596,
+    "tiles": 71,
+    "affected_tiles": 69,
+    "connected_tiles": 69,
+    "cluster_edges": 63510,
+    "cluster_caused": 32733,
+    "p50": 0.2129025426929263,
+    "p95": 0.9816211489873877,
+    "frozen_p95": 0.024051142222982057,
+    "region_edges": {
+      "path": "data/E15/region_edges.bin",
+      "dtype": "uint32",
+      "endianness": "little",
+      "stride": 8,
+      "count": 64489,
+      "bytes": 515912,
+      "bounds": [
+        [
+          246877,
+          246879
+        ],
+        [
+          283040,
+          283041
+        ]
+      ],
+      "lod": "fixed"
+    },
+    "frozen_strain": {
+      "path": "data/E15/frozen_strain.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "stride": 4,
+      "count": 64489,
+      "bytes": 257956,
+      "bounds": [
+        0.007203521206974983,
+        0.03821474686264992
+      ],
+      "lod": "fixed"
+    },
+    "overlap": {
+      "path": "data/E15/region_overlap.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 64489,
+      "bytes": 64489,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    }
+  },
+  "texture_check": {
+    "rgb": 899,
+    "box": [
+      352,
+      155,
+      527,
+      344
+    ],
+    "threshold": 0.015,
+    "shared": 21258,
+    "go_near": 10442,
+    "k3_near": 9676,
+    "clearer_k3": 588,
+    "clearer_go": 435,
+    "figures": [
+      {
+        "path": "figures/E15/arch_source.png",
+        "caption": "RGB 899 arch source"
+      },
+      {
+        "path": "figures/E15/arch_camera.png",
+        "caption": "RGB 899 arch camera"
+      },
+      {
+        "path": "figures/E15/arch_k.png",
+        "caption": "RGB 899 arch k"
+      },
+      {
+        "path": "figures/E15/arch_coverage.png",
+        "caption": "RGB 899 arch coverage"
+      }
+    ]
+  },
+  "camera_track": {
+    "label": "W37 · RGB 911",
+    "pre": {
+      "center": [
+        5.822780137085497,
+        1.1365252048867294,
+        -0.3264777540423002
+      ],
+      "pivot": [
+        5.822780137085497,
+        1.1365252048867294,
+        -0.3264777540423002
+      ],
+      "rotation": [
+        0.19292935925010515,
+        -0.08470297712002038,
+        -0.034836276984196675,
+        0.976928913387371
+      ],
+      "scale": 0.8190072523887212
+    },
+    "go": {
+      "center": [
+        8.044524921199253,
+        0.9851653036898655,
+        0.15463048226391615
+      ],
+      "pivot": [
+        8.044524921199253,
+        0.9851653036898655,
+        0.15463048226391615
+      ],
+      "rotation": [
+        0.2230910828733498,
+        -0.23016583922386274,
+        -0.05384088032479484,
+        0.9457035554562658
+      ],
+      "scale": 0.9436464722707724
+    }
+  },
+  "layer_labels": [
+    "RGB 898",
+    "RGB 899"
+  ],
+  "survey_note": "RGB 911 · 位姿補償雷射光學 Z 誤差 · 掃描時間差 -1.35 秒 · 留出格 588 列",
+  "laser_audit": {
+    "scan": "cloud_1710258114_262761382.pcd",
+    "delta_s": -1.3499877452850342,
+    "scale": 9.06827624954277,
+    "fit": 643,
+    "held": 588,
+    "median_m": [
+      0.07395821809768677,
+      0.0739581286907196,
+      1.0171672105789185
+    ],
+    "limit": "單掃描由官方軌跡補償到照片時間，僅評估靜態表面。"
+  },
+  "site_credit": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_name": "CC BY-NC-SA 4.0"
+}

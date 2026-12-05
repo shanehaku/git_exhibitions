@@ -1,0 +1,30 @@
+{
+  "exhibits": [
+    {
+      "exhibit_id": "E15",
+      "title": "Keble-05 · 日光磚牆變形",
+      "status": "ready_interactive",
+      "path": "exhibits/E15/",
+      "manifest": "manifests/exhibits/E15.json",
+      "thumbnail": "figures/E15/rgb_911.jpg"
+    },
+    {
+      "exhibit_id": "E21",
+      "title": "庭院長立面 · 窗框分離",
+      "status": "ready_interactive",
+      "path": "exhibits/E21/",
+      "manifest": "manifests/exhibits/E21.json",
+      "thumbnail": "figures/E21/boundary.jpg",
+      "trial": true
+    },
+    {
+      "exhibit_id": "E22",
+      "title": "日光磚牆 · GT 輔助閉環",
+      "status": "ready_interactive",
+      "path": "exhibits/E22/",
+      "manifest": "manifests/exhibits/E22.json",
+      "thumbnail": "figures/E22/boundary.jpg",
+      "trial": true
+    }
+  ]
+}

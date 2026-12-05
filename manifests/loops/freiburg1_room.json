@@ -1,0 +1,337 @@
+{
+  "exhibit_id": "freiburg1_room",
+  "split_left": "camera",
+  "identity": {
+    "verified": true
+  },
+  "capabilities": {
+    "point_morph": true
+  },
+  "window": 2,
+  "frames": [
+    340,
+    362,
+    383,
+    404,
+    425,
+    447,
+    468,
+    489,
+    510
+  ],
+  "neighbor": 3,
+  "matched": 8979,
+  "count": 75748,
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "PreLC",
+      "geometry": {
+        "path": "data/loops/freiburg1_room/pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 75748,
+        "bytes": 908976,
+        "bounds": [
+          [
+            -0.9611110091209412,
+            0.14998401701450348,
+            -1.197364091873169
+          ],
+          [
+            0.5610762238502502,
+            0.9009042978286743,
+            -0.179076686501503
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "attributes": {
+        "seam_gap": {
+          "path": "data/loops/freiburg1_room/pre_seam.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 75748,
+          "bytes": 302992,
+          "bounds": [
+            -1.0,
+            0.11893857270479202
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "camera",
+      "label": "Naive per-frame GO",
+      "geometry": {
+        "path": "data/loops/freiburg1_room/camera.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 75748,
+        "bytes": 908976,
+        "bounds": [
+          [
+            -0.9759449362754822,
+            0.1542777270078659,
+            -1.2054842710494995
+          ],
+          [
+            0.5181771516799927,
+            0.8615727424621582,
+            -0.21974001824855804
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "attributes": {
+        "seam_gap": {
+          "path": "data/loops/freiburg1_room/camera_seam.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 75748,
+          "bytes": 302992,
+          "bounds": [
+            -1.0,
+            0.11193769425153732
+          ],
+          "lod": "fixed"
+        }
+      }
+    },
+    {
+      "method_id": "k",
+      "label": "Ours",
+      "geometry": {
+        "path": "data/loops/freiburg1_room/k.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "stride": 12,
+        "count": 75748,
+        "bytes": 908976,
+        "bounds": [
+          [
+            -0.9759327173233032,
+            0.15429681539535522,
+            -1.2050689458847046
+          ],
+          [
+            0.5181296467781067,
+            0.8620790243148804,
+            -0.21991808712482452
+          ]
+        ],
+        "lod": "fixed"
+      },
+      "attributes": {
+        "seam_gap": {
+          "path": "data/loops/freiburg1_room/k_seam.bin",
+          "dtype": "float32",
+          "endianness": "little",
+          "stride": 4,
+          "count": 75748,
+          "bytes": 302992,
+          "bounds": [
+            -1.0,
+            0.11192338913679123
+          ],
+          "lod": "fixed"
+        }
+      }
+    }
+  ],
+  "camera_track": {
+    "label": "W2 · 425",
+    "pre": {
+      "rotation": [
+        -0.0325563828420042,
+        0.8384623593981017,
+        0.3467341641928194,
+        0.41916151205748914
+      ],
+      "scale": 0.9751744299365409,
+      "center": [
+        -0.19728430619773002,
+        0.15918796977796867,
+        -0.5035005233123688
+      ],
+      "pivot": [
+        -0.19728430619773002,
+        0.15918796977796867,
+        -0.5035005233123688
+      ]
+    },
+    "go": {
+      "rotation": [
+        -0.03828967305955075,
+        0.8543869484691697,
+        0.34334627690067543,
+        0.38816256563581436
+      ],
+      "scale": 0.9352342295978807,
+      "center": [
+        -0.22664090830979217,
+        0.14359027373072852,
+        -0.4916743098711174
+      ],
+      "pivot": [
+        -0.22664090830979217,
+        0.14359027373072852,
+        -0.4916743098711174
+      ]
+    }
+  },
+  "presentation": {
+    "target": [
+      0.19849465764701535,
+      0.5563385953245681,
+      -0.8004051823983294
+    ],
+    "up": [
+      0.331976222231414,
+      -0.7612948548933062,
+      -0.5569761573370662
+    ],
+    "eye_direction": [
+      -0.6369880946126913,
+      -0.6164262949055085,
+      0.46288580065071266
+    ],
+    "span": [
+      0.6347361998282152,
+      0.4810632251329631
+    ],
+    "distance": 1.1358437260083851
+  },
+  "attributes": {
+    "rgb": {
+      "path": "data/loops/freiburg1_room/rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 3,
+      "count": 75748,
+      "bytes": 227244,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "lod": "fixed"
+    },
+    "frame": {
+      "path": "data/loops/freiburg1_room/frame.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 75748,
+      "bytes": 75748,
+      "bounds": [
+        0,
+        8
+      ],
+      "lod": "fixed"
+    },
+    "layer": {
+      "path": "data/loops/freiburg1_room/layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 75748,
+      "bytes": 75748,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    },
+    "lambda": {
+      "path": "data/loops/freiburg1_room/lambda.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "stride": 4,
+      "count": 75748,
+      "bytes": 302992,
+      "bounds": [
+        0.001768228248693049,
+        0.9993423819541931
+      ],
+      "lod": "fixed"
+    },
+    "uv": {
+      "path": "data/loops/freiburg1_room/uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "stride": 4,
+      "count": 75748,
+      "bytes": 302992,
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          444,
+          332
+        ]
+      ],
+      "lod": "fixed"
+    },
+    "seam_mask": {
+      "path": "data/loops/freiburg1_room/seam_mask.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "stride": 1,
+      "count": 75748,
+      "bytes": 75748,
+      "bounds": [
+        0,
+        1
+      ],
+      "lod": "fixed"
+    }
+  },
+  "color_scales": {
+    "seam_gap": [
+      0,
+      0.027109884843230247
+    ]
+  },
+  "matcher": "SIFT",
+  "loop_count": 2,
+  "loop_frames": [
+    0,
+    1021
+  ],
+  "saved_camera": {
+    "position": [
+      0.5880120559,
+      -0.475445826,
+      -1.017405916
+    ],
+    "target": [
+      0.2091304442,
+      0.5266143099,
+      -0.6399606471
+    ],
+    "up": [
+      0.9446924859,
+      0.2148518212,
+      -0.2477807702
+    ],
+    "fov": 30.64574449,
+    "zoom": 1,
+    "near": 1.135843726e-05,
+    "far": 1135.843726
+  }
+}

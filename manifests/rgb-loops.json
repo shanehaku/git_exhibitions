@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "id": "mono_42_wide",
+      "title": "MonoVO 42 · 車站入口斜柱",
+      "view": "front",
+      "finding": "看斜柱亮邊右側的灰面。GO 多出一塊有水平切邊的暗斑，PreLC 和 K3 的同處較均勻。切到「實拍相機投影」可對照原片。",
+      "review": null,
+      "interactive": false,
+      "url": "https://cvg.cit.tum.de/data/datasets/mono-dataset"
+    },
+    {
+      "id": "freiburg1_room",
+      "title": "辦公室隔板",
+      "view": "top",
+      "finding": "俯視比較紅盒旁的木隔板。GO 把原本較窄的邊緣拉厚，兩面之間仍沒有清楚的空隙。",
+      "review": null,
+      "interactive": true,
+      "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg1_room"
+    },
+    {
+      "id": "mono_05_wide",
+      "title": "MonoVO 05 · 天橋外廊",
+      "view": "front",
+      "finding": "欄杆與走廊在三欄皆可辨識。用 SALAD 和 RoMa 確認兩次回訪，原色畫面仍缺少明顯新增的分層。",
+      "review": null,
+      "interactive": false,
+      "url": "https://cvg.cit.tum.de/data/datasets/mono-dataset"
+    },
+    {
+      "id": "freiburg1_360",
+      "title": "辦公室旋轉",
+      "view": "top",
+      "finding": "牆面折角從上方可見，三種方法的輪廓接近。",
+      "review": null,
+      "interactive": false,
+      "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg1_360"
+    },
+    {
+      "id": "freiburg1_room_validation",
+      "title": "辦公室第二次走訪",
+      "view": "front",
+      "finding": "牆面亮暗帶在三欄都有，未見 GO 新增大片錯紋。",
+      "review": null,
+      "interactive": false,
+      "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg1_room_validation"
+    },
+    {
+      "id": "freiburg2_pioneer_slam3",
+      "title": "Pioneer 大廳牆角",
+      "view": "top",
+      "finding": "牆角形狀清楚，俯視薄切仍未出現 GO 獨有的兩條牆線。",
+      "review": null,
+      "interactive": false,
+      "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg2_pioneer_slam3"
+    },
+    {
+      "id": "freiburg2_large_with_loop",
+      "title": "大廳工作區",
+      "view": "right",
+      "finding": "櫃體、垃圾桶與地面的邊界在三種方法下接近。",
+      "review": null,
+      "interactive": false,
+      "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg2_large_with_loop"
+    },
+    {
+      "id": "freiburg3_long_office_household",
+      "title": "長辦公室",
+      "view": "left",
+      "finding": "桌緣與椅背在斜視仍可辨識，三種方法的差異很小。",
+      "review": null,
+      "interactive": false,
+      "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg3_long_office_household"
+    },
+    {
+      "id": "south_gable",
+      "title": "南樓窗列",
+      "interactive": true,
+      "url": "https://colmap.github.io/datasets.html",
+      "finding": "W05 和 W06 共用實拍的窗框在 K3 端點橫向錯開。"
+    }
+  ]
+}
