@@ -995,5 +995,6 @@
   },
   "site_credit": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset",
   "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "license_name": "CC BY-NC-SA 4.0"
+  "license_name": "CC BY-NC-SA 4.0",
+  "camera_overlay": "data/cameras/E15.json"
 }

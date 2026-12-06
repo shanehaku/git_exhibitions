@@ -1,0 +1,12 @@
+{
+  "domain": [0, 1],
+  "knots": [0, 0.25, 0.5, 0.75, 1],
+  "srgb": ["#26375E", "#317FA8", "#5BCBBF", "#F7CA78", "#DD6D51"],
+  "interpolation": "piecewise linear in Three r166 Linear-sRGB",
+  "display_space": "sRGB",
+  "invalid": "#A0A5AE",
+  "endpoints": ["Early influence dominates", "Late influence dominates"],
+  "camera": {"frame":"#7B828C","first":"#26375E","interior":"#5BCBBF","last":"#B33466","lc":"#6B4CB0"},
+  "support": {"early":"#317FA8","late":"#B33466","background":"#D6D8DC"},
+  "strain": {"range":[0,1],"srgb":["#ECE6F4","#9A68BE","#4C196C"]}
+}

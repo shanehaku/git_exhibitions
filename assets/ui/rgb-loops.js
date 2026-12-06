@@ -1,4 +1,5 @@
-import {createScene} from '../viewer/scene.js?v=6';
+import {createScene} from '../viewer/scene.js?v=9';
+import {activationLegend,scientificControls,scientificLegend} from './activation-controls.js?v=9';
 const $=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[data-color]')];
 const progress=$('progress'),play=$('play'),size=$('pointSize');
@@ -39,12 +40,17 @@ try {
   const descriptions={rgb:'原始影像色彩',layer};
   let queue=Promise.resolve(),color='rgb';
   async function select(key){
-    await viewer.setROI(scope);await viewer.setColor(key);color=key;
-    for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.color===key));
-    if(key==='lambda')legend.innerHTML='<span>左窗 · 逐幀分色</span><span>右窗 · Ours λ　0 <i class="scale" aria-hidden="true"></i> 1</span>';
+    const support=key==='support';
+    if(support){stop();seek(0);}
+    play.disabled=progress.disabled=support;
+    await viewer.setROI(support?'all':scope);await viewer.setColor(key);color=key;
+    for(const b of document.querySelectorAll('[data-color]'))b.setAttribute('aria-pressed',String(b.dataset.color===key));
+    if(key==='lambda')activationLegend(legend);
+    else if(support)scientificLegend(legend,key);
     else legend.textContent=descriptions[key];
   }
   function act(fn){queue=queue.then(fn).catch(e=>{$('message').textContent=e.message;});}
+  scientificControls(viewer,m,select,act);
   for(const b of buttons)b.onclick=()=>act(async()=>{
     await select(b.dataset.color);
   });

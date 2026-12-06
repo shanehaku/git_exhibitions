@@ -1,3 +1,4 @@
+import {activationLegend,scientificControls,scientificLegend} from './activation-controls.js?v=9';
 const query=s=>document.querySelector(s);
 const buttons=[...document.querySelectorAll('[data-color]')];
 const photos=[...document.querySelectorAll('[data-frame]')];
@@ -9,7 +10,7 @@ try {
   const response=await fetch(document.body.dataset.manifest);
   if(!response.ok) throw Error('無法取得案例資料');
   const m=await response.json();
-  const {createScene}=await import('../viewer/scene.js?v=6');
+  const {createScene}=await import('../viewer/scene.js?v=9');
   const viewer=await createScene(query('#scene'),m,e=>{if(e.error) fail(Error(e.error));});
   const size=query('#pointSize');
   document.body.dataset.layout='split';
@@ -61,23 +62,28 @@ try {
       if(m.whole_window&&hotspot)await windowScope(false);
       if(m.within&&region==='all')regionInfo(focusScope);
     }
+    const support=key==='support';
+    if(support){stop();seek(0);await frame('all');}
+    slider.disabled=play.disabled=support;
     const within=region==='within';
     const scope=within?'within_mask':key==='layer'&&m.attributes.layer_mask?'layer_mask':region==='cross'?'trial_crop':hotspot?'hotspot':'all';
-    await viewer.setROI(scope);
+    await viewer.setROI(support||key==='strain'?'all':scope);
     await viewer.setColor(within&&key==='layer'?'within_layer':key);
     if(key==='layer')await viewer.setPreset('presentation');
-    for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.color===key));
+    for(const b of document.querySelectorAll('[data-color]'))b.setAttribute('aria-pressed',String(b.dataset.color===key));
     const legend=query('#legend');
     if(key==='rgb')legend.textContent='原始影像色彩';
     if(key==='layer'){
       const names=within?m.within_labels:m.layer_labels;
       legend.textContent='青色 '+names[0]+' · 紫色 '+names[1];
     }
-    if(key==='lambda')legend.innerHTML='<span>左窗 · 逐幀分色</span><span>右窗 · Ours λ　0 <i class="scale" aria-hidden="true"></i> 1</span>';
+    if(key==='lambda')activationLegend(legend);
+    if(support||key==='strain')scientificLegend(legend,key);
   }
   // Serialize data/color/filter changes so a slow fetch cannot repaint a newer user selection.
   let queue=Promise.resolve();
   function apply(task){queue=queue.then(task).catch(fail);}
+  scientificControls(viewer,m,color,apply);
   for(const b of buttons)b.onclick=()=>apply(()=>color(b.dataset.color));
   for(const b of document.querySelectorAll('[data-scope]'))b.onclick=()=>apply(async()=>{
     regionInfo(b.dataset.scope);stop();seek(100);stop();await color(region==='within'?'layer':'rgb');

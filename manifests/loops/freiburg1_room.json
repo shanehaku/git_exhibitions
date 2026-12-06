@@ -333,5 +333,6 @@
     "zoom": 1,
     "near": 1.135843726e-05,
     "far": 1135.843726
-  }
+  },
+  "camera_overlay": "data/cameras/freiburg1_room.json"
 }

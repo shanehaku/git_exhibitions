@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { TrackballControls } from './TrackballControls.js';
+import {activationColor,activationHex,protocol} from './activation.js?v=9';
+import {cameraOverlay} from './camera-overlay.js?v=9';
 
 const root = new URL('../../',import.meta.url);
 const types = {uint8:Uint8Array,int8:Int8Array,uint16:Uint16Array,int16:Int16Array,uint32:Uint32Array,int32:Int32Array,float32:Float32Array,float64:Float64Array};
@@ -8,7 +10,8 @@ const boxOf = points => new THREE.Box3().setFromPoints(points.map(p=>vec(p)));
 const fitBox = descriptor => new THREE.Box3(vec(descriptor.bounds[0]),vec(descriptor.bounds[1]));
 const rgbLinear = Float32Array.from({length:256},(_,i)=>THREE.ColorManagement.toWorkingColorSpace(new THREE.Color(i/255,0,0),THREE.SRGBColorSpace).r);
 const palette = ['#58c4bd','#be8eff','#eab66f','#71a9f5','#f091ab','#8ac295','#ef885f','#9b9eda'].map(c=>new THREE.Color(c));
-const heat = ['#26375e','#317fa8','#5bcbbf','#f7ca78','#dd6d51'].map(c=>new THREE.Color(c));
+const heat = ['#34425D','#526DA9','#928AC4','#D992B9','#F6C285'].map(c=>new THREE.Color(c));
+const strain=protocol.strain.srgb.map(c=>new THREE.Color(c));
 const framePalette = new Map();
 
 function frameColor(index) {
@@ -57,6 +60,8 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
   renderer.setClearColor(0x11202a);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.NoToneMapping;
   renderer.localClippingEnabled=true;
   const canvas=renderer.domElement;
   canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none';
@@ -78,6 +83,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     arrows:false,gt:false,diagnostic:false,wire:false,slab:0,source:'all',sourceKey:null,roi:'all',pairs:[0,0],rows:[],overlays:new Set()};
   const life=new AbortController();
   const listener={signal:life.signal};
+  const cameraLayer=cameraOverlay(container,root,m.camera_overlay,life.signal);
   const cache=new Map();
   let closed=false, gen=0, task=null, pending=null, current=[], selection=null,selectedGeneration=0;
   let width=1,height=1,raf=0,frames=0,fps=0,lastFps=performance.now(),lastMs=0,visiblePoints=0;
@@ -205,7 +211,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     projection();controls.update();
   },{...listener,passive:false});
   canvas.addEventListener('dblclick',presentation,listener);
-  async function binary(d,signal,used) {
+  async function binary(d,signal,used,allowMissing=false) {
     if(!d?.path) throw new Error('索引缺少二進位檔路徑');
     const Type=types[d.dtype], address=new URL(d.path,root);
     if(!address.href.startsWith(root.href)||!Type||d.endianness!=='little'||!Number.isSafeInteger(d.count)||d.count<1||
@@ -218,7 +224,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     const buffer=await r.arrayBuffer();
     if(buffer.byteLength!==d.bytes) throw new Error(d.path+' · 檔案長度 '+buffer.byteLength+' / '+d.bytes);
     const a=new Type(buffer);
-    if((Type===Float32Array||Type===Float64Array)&&!a.every(Number.isFinite)) throw new Error(d.path+' · 非有限值');
+    if((Type===Float32Array||Type===Float64Array)&&!allowMissing&&!a.every(Number.isFinite)) throw new Error(d.path+' · 非有限值');
     signal.throwIfAborted();cache.set(d.path,a);
     return a;
   }
@@ -228,29 +234,32 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     const count=position.length/3, out=new Float32Array(count*3),c=new THREE.Color();
     const categorical=['within_layer','layer','window','source','occurrence','group','component','segment','physical_rgb'];
     const range=m.color_scales?.[key]||d?.bounds||[0,1], denominator=Math.max(1e-12,range[1]-range[0]);
-    const tinted=key==='tinted'||key==='tinted_lambda';
+    const tinted=key==='tinted';
     for(let i=0;i<count;i++) {
       if((key==='rgb'||tinted)&&data) {
         for(let j=0;j<3;j++) out[3*i+j]=rgbLinear[data[3*i+j]];
         if(tinted){
           const j=3*i,tone=.2126*out[j]+.7152*out[j+1]+.0722*out[j+2];
-          if(key==='tinted_lambda'){
-            const t=4*THREE.MathUtils.clamp(tintValues[i],0,1),k=Math.min(3,Math.floor(t));
-            c.copy(heat[k]).lerp(heat[k+1],t-k);
-          }else c.copy(palette[tintValues[i]%2]);
+          c.copy(palette[tintValues[i]%2]);
           c.multiplyScalar(.68*(.12+1.4*tone));
           out[j]=.32*out[j]+c.r;out[j+1]=.32*out[j+1]+c.g;out[j+2]=.32*out[j+2]+c.b;
         }
         continue;
       }
-      if(key==='displacement' && base) {
+      if(key==='lambda') activationColor(data?.[i],c);
+      else if(key==='support') c.set(protocol.support.background);
+      else if(key==='strain'){
+        const t=2*THREE.MathUtils.clamp(data?.[i]||0,0,1),j=Math.min(1,Math.floor(t));
+        if(id!=='k'||!tintValues?.[i])c.set(protocol.invalid);
+        else c.copy(strain[j]).lerp(strain[j+1],t-j);
+      } else if(key==='displacement' && base) {
         const j=3*i;const delta=Math.hypot(position[j]-base[j],position[j+1]-base[j+1],position[j+2]-base[j+2]);
         const t=Math.min(4,4*delta/Math.max(baseSpan*.1,1e-12)),k=Math.min(3,Math.floor(t));c.copy(heat[k]).lerp(heat[k+1],t-k);
       } else if(key==='frame'&&data) c.copy(frameColor(data[i]));
       else if(key==='survey_error' && data?.[i]<0) c.set('#35434a');
       else if(categorical.includes(key)&&data) c.copy(palette[Math.abs(data[i])%palette.length]);
       else if(data && d.stride===data.BYTES_PER_ELEMENT) {
-        const t=4*THREE.MathUtils.clamp(key==='lambda'?data[i]:(key==='strain'&&id!=='k'?0:(data[i]-range[0])/denominator),0,1),k=Math.min(3,Math.floor(t));c.copy(heat[k]).lerp(heat[k+1],t-k);
+        const t=4*THREE.MathUtils.clamp((data[i]-range[0])/denominator,0,1),k=Math.min(3,Math.floor(t));c.copy(heat[k]).lerp(heat[k+1],t-k);
       } else c.copy(id===first.method_id?palette[0]:palette[2]);
       c.toArray(out,i*3);
     }
@@ -265,15 +274,16 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     let selectedColor=state.color;
     if(method.method_id!=='k') {
       if(selectedColor==='lambda'||selectedColor==='tinted_lambda') selectedColor=attrs.frame?'frame':'rgb';
-      else if(m.regional&&selectedColor==='strain') selectedColor='rgb';
+
     }
     const layerKey=state.roi==='within_mask'?'within_layer':attrs.layer?'layer':'source';
-    const tintKey=selectedColor==='tinted'?layerKey:selectedColor==='tinted_lambda'?'lambda':null;
+    const tintKey=selectedColor==='tinted'?layerKey:null;
     const keys=tintKey?['rgb',tintKey]:[selectedColor];
+    if(selectedColor==='strain')keys.push('hotspot');
     if(state.source!=='all') keys.push(attrForSource(method));
     if(state.roi!=='all') keys.push(state.roi);
     const desc=state.diagnostic&&m.diagnostic&&!baseline?m.diagnostic.geometry:method.geometry;
-    const [xyz,entries,roi]=await Promise.all([load(desc),Promise.all([...new Set(keys)].filter(key=>attrs[key]).map(async key=>[key,await load(attrs[key])])),
+    const [xyz,entries,roi]=await Promise.all([load(desc),Promise.all([...new Set(keys)].filter(key=>attrs[key]).map(async key=>[key,await binary(attrs[key],signal,used,key==='lambda')])),
       state.roi!=='all'&&!attrs[state.roi]&&m.roi?.rows ? load(m.roi.rows):null]);
     const data=Object.fromEntries(entries);
     if(desc.stride!==12 || xyz.length!==3*desc.count) throw new Error('XYZ 維度不符');
@@ -292,9 +302,16 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     const pos=new THREE.BufferAttribute(work ? xyz.slice():xyz,3);
     const points=shape(own,pos,null,state.size,ids);
     const key=selectedColor;
-    const colored=colors(key,tintKey?data.rgb:data[key],xyz,base,method.method_id,attrs[key],data[tintKey]);
+    const colored=colors(key,tintKey?data.rgb:data[key],xyz,base,method.method_id,attrs[key],key==='strain'?data.hotspot:data[tintKey]);
     points.geometry.setAttribute('color',new THREE.BufferAttribute(colored,3));
     points.geometry.computeBoundingSphere();
+    if(key==='support'){
+      const supports=await cameraLayer.supports();
+      supports.forEach((p,i)=>{
+        const markers=shape(own,p.flat(),i%2?protocol.support.late:protocol.support.early,state.size+2);
+        markers.material.depthTest=false;markers.renderOrder=6;
+      });
+    }
     if(state.mode==='overlay') {
       points.material.transparent=true;points.material.depthWrite=false;
     }
@@ -464,18 +481,22 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     if(closed) return;
     controls.update();
     const split=panelCount()>1&&current.length===panelCount();
-    renderer.setScissorTest(split);
+    renderer.setScissorTest(split);cameraLayer.begin(width,height);
     if(split) {
       for(let side=0;side<current.length;side++) {
         const left=Math.floor(width*side/current.length),w=Math.floor(width*(side+1)/current.length)-left;
         current.forEach((item,index)=>{item.own.visible=index===side;});
         renderer.setViewport(left,0,w,height);renderer.setScissor(left,0,w,height);
-        renderer.render(scene,panelCamera(current[side]));
+        const eye=panelCamera(current[side]);
+        renderer.render(scene,eye);
+        cameraLayer.draw(eye,current[side].id===first.method_id?0:state.alpha,left,w,height);
       }
     } else {
       renderer.setViewport(0,0,width,height);
       for(const item of current) item.own.visible=true;
-      renderer.render(scene,panelCamera(current[current.length-1]));
+      const model=current[current.length-1],eye=panelCamera(model);
+      renderer.render(scene,eye);
+      cameraLayer.draw(eye,model?.id===first.method_id?0:state.alpha,0,width,height);
     }
     frames++;
     if(now-lastFps>=650){fps=frames*1000/(now-lastFps);frames=0;lastFps=now;}
@@ -615,27 +636,27 @@ export async function createScene(container,m,apiNotify=()=>{}) {
       memory:{...renderer.info.memory},drawCalls:renderer.info.render.calls,arrays:cache.size,
       bytes:[...cache.values()].reduce((s,a)=>s+a.byteLength,0),time:lastMs,method:state.id,mode:state.mode,
       alpha:state.alpha,observer:track?.label,eyePositions:current.map(model=>panelCamera(model).position.toArray()),
-      shownMethods:current.map(model=>model.id),shownColors:current.map(model=>model.key),
+      shownMethods:current.map(model=>model.id),shownColors:current.map(model=>model.key),cameraOverlay:cameraLayer.stats(),
       camera:{position:camera.position.toArray(),up:camera.up.toArray(),target:controls.target.toArray(),fov:camera.fov,zoom:camera.zoom,near:camera.near,far:camera.far}};
   }
   function dispose() {
     if(closed) return;
     closed=true;gen++;pending?.abort();pickRequest?.abort();life.abort();cancelAnimationFrame(raf);observer.disconnect();
-    controls.dispose();
+    controls.dispose();cameraLayer.dispose();
     for(const item of current) destroy(item.own);
     current=[];cache.clear();renderer.dispose();renderer.forceContextLoss();canvas.remove();
   }
   window.addEventListener('pagehide',dispose,listener);
   canvas.addEventListener('webglcontextlost',e=>{if(!closed){e.preventDefault();note({error:'WebGL 圖形環境中斷，請重新載入檢視器。'});}},listener);
   try {await refresh();raf=requestAnimationFrame(render);} catch(e){dispose();throw e;}
-  return {dispose,stats,setAngle:(angle,focus=false)=>{viewAngle=angle;focusTexture=focus;presentation();},inspectPair,showRows,focusXYZ,setPreset,getSelection:()=>selection,retry:refresh,
+  return {dispose,stats,activationHex,setAngle:(angle,focus=false)=>{viewAngle=angle;focusTexture=focus;presentation();},inspectPair,showRows,focusXYZ,setPreset,getSelection:()=>selection,retry:refresh,
     ready:()=>task, setMethod:id=>{
       if(!methodBy(id))throw new Error('未知方法');
       if(!m.identity?.verified && state.id!==id){state.rows=[];selection=null;note({selection:null});}
       selectedGeneration++;pickRequest?.abort();
       return set('id',id);
     },
-    setMode:mode=>set('mode',['single','split','triple','overlay'].includes(mode)?mode:'single'),setColor:key=>set('color',key),
+    setMode:mode=>set('mode',['single','split','triple','overlay'].includes(mode)?mode:'single'),setColor:key=>set('color',key==='tinted_lambda'?'lambda':key),setCameraOverlay:cameraLayer.set,
     overlay:(label,on)=>{if(on)state.overlays.add(label);else state.overlays.delete(label);return refresh();},
     setPairs:(start,count)=>{const n=m.pairs?.count||0;start=THREE.MathUtils.clamp(Math.floor(start)||0,0,n);return set('pairs',[start,THREE.MathUtils.clamp(Math.floor(count)||0,0,n-start)]);},
     setAlpha:a=>{if(m.capabilities.point_morph){state.alpha=THREE.MathUtils.clamp(+a,0,1);applyAlpha();}

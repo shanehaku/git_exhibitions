@@ -857,5 +857,6 @@
       288,
       302
     ]
-  }
+  },
+  "camera_overlay": "data/cameras/E22.json"
 }

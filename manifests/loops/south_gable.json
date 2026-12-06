@@ -338,5 +338,6 @@
       0,
       0.04142031000868376
     ]
-  }
+  },
+  "camera_overlay": "data/cameras/south_gable.json"
 }
