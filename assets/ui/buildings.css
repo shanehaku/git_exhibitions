@@ -79,8 +79,8 @@ summary{cursor:pointer;color:#285043;font-weight:650}
 .case-observation{gap:8px}
 .case-observation dl,.scope-metrics{display:grid;gap:7px;font-size:.86rem;line-height:1.5;margin:0}
 .case-observation dt,.scope-metrics dt{font-weight:700}
-.observed-metric,.advanced{border-top:1px solid #c4ccc3;margin-top:18px;padding-top:10px}
-.observed-metric p,.advanced p{font-size:.86rem;line-height:1.55;max-width:90ch;margin:5px 0}
+.advanced{border-top:1px solid #c4ccc3;margin-top:18px;padding-top:10px}
+.advanced p{font-size:.86rem;line-height:1.55;max-width:90ch;margin:5px 0}
 .advanced summary{font-size:1rem}
 .advanced h2{margin:14px 0 4px}
 #surface.trial-evidence{margin:18px 0 10px}

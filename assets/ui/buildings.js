@@ -20,7 +20,8 @@ try {
   let source='all',texture=false,color='rgb',queue=Promise.resolve();
   const photos=[...document.querySelectorAll('[data-frame]')];
   const primaryPhoto=query('#regionPhoto');
-  const sourceInfo=[query('#observation0')?.textContent,query('#observation1')?.textContent];
+  const target=query('#observeTarget');
+  const originalTarget=target.textContent;
   const showSupport=comparisonTimeline(viewer);
 
   function regionInfo(){
@@ -44,8 +45,7 @@ try {
     dl.nextElementSibling.hidden=region==='all';
     primaryPhoto.src=primaryPhoto.dataset.root+(region==='within'?m.within_photo:m.figures[0].path);
     if(focusScope==='within'){
-      query('#observation0').textContent=region==='cross'?'綠框內同一張照片拍到的外牆與窗列。':sourceInfo[0];
-      query('#observation1').textContent=region==='cross'?'切換來源分色，旋轉視角比較兩窗的接縫。':sourceInfo[1];
+      target.textContent=region==='cross'?'綠框內同一張照片拍到的外牆與窗列。':originalTarget;
     }
   }
   function sourceLegend(){

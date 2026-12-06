@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>庭院窗列｜分層與局部扭曲 · Camera GO × Ours</title>
-<link rel="stylesheet" href="../../assets/ui/buildings.css?v=10">
+<link rel="stylesheet" href="../../assets/ui/buildings.css?v=11">
 <script type="importmap">{"imports":{"three":"../../assets/viewer/three.module.js"}}</script></head>
 <body data-manifest="../../manifests/exhibits/E21.json" data-focus-scope="within"><header><strong>閉環後的局部結構</strong><nav aria-label="展示案例"><a id="roomLink" href="../../exhibits/rgb-loops/?scene=freiburg1_room">局部接續改善</a><a id="E15" href="../../exhibits/E15/">局部形狀扭曲</a><a id="southLink" href="../../exhibits/rgb-loops/?scene=south_gable">跨窗錯位</a><a id="E21" href="../../exhibits/E21/" aria-current="page">分離與扭曲</a></nav></header>
 <main>
@@ -12,8 +12,7 @@
 <div><dt>Camera GO</dt><dd>依來源影格的相機修正搬運該影格的點。</dd></div>
 <div><dt>Ours</dt><dd>依點在原生三維空間的位置分配控制變換。</dd></div>
 </dl>
-<p>兩欄共用一次推論的原生點、點的對應關係、同一組 GO 控制變換與修正後相機，並同步使用同一觀察視角。</p>
-<details><summary>比較條件詳情</summary><p>兩欄使用同一份影格位置與原生像素索引，並按相同條件取樣。相機疊圖由封存姿態與同一組圖解重播。歷史檔案未保存兩種方法各自匯出的全套姿態，無法逐檔驗證。</p></details>
+<details><summary>比較條件詳情</summary><p>兩欄使用同一份推論結果、影格位置與原生像素索引，並按相同條件取樣。相機疊圖由封存姿態與同一組圖解重播。歷史檔案未保存兩種方法各自匯出的全套姿態，無法逐檔驗證。</p></details>
 </section>
 <div class="workbench" id="interactive"><section class="panel" aria-label="操作點雲">
 <div class="instructions"><h2>操作點雲</h2><ol>
@@ -40,8 +39,8 @@
 </section><aside class="case-observation" aria-labelledby="observationTitle">
 <h2 id="observationTitle">實際觀察</h2>
 <figure><img src="../../figures/E21/within.jpg" alt="觀察範圍的建築實拍" id="regionPhoto" data-root="../../"><figcaption><a href="https://huggingface.co/datasets/ori-drs/oxford_spires_dataset">Oxford Spires · Keble-03</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption></figure>
-<dl><div><dt>觀察位置</dt><dd id="observation0">綠框內的窗列與磚帶。</dd></div><div><dt>操作方式</dt><dd id="observation1">先看同窗窗列的修正前與修正後，再切換跨窗接縫，旋轉觀察分層。</dd></div><div><dt>Camera GO</dt><dd id="observation2">重複觀測的共同牆面分離，近側的點遮住遠側窗列。</dd></div><div><dt>Ours</dt><dd id="observation3">窗框和磚帶局部扭曲。跨窗接縫仍可見間距。</dd></div></dl>
+<dl><div><dt>觀察位置</dt><dd id="observeTarget">綠框內的窗列與磚帶。</dd></div><div><dt>Camera GO</dt><dd id="observeCameraGo">重複觀測的共同牆面分離，近側的點遮住遠側窗列。</dd></div><div><dt>Ours</dt><dd id="observeOurs">窗框和磚帶局部扭曲。跨窗接縫仍可見間距。</dd></div></dl>
 </aside></div>
-<section id="surface" class="trial-evidence"><h2>窗列原色重投影</h2><div class="texture-grid" style="--comparisons:3"><figure><div class="evidence-frame" data-mark="windows"><img src="../../figures/E21/texture_pre.png" alt="Pre-LC · 窗列原貌" loading=lazy><span aria-hidden="true"></span></div><figcaption>Pre-LC · 窗列原貌</figcaption></figure><figure><div class="evidence-frame" data-mark="windows"><img src="../../figures/E21/texture_camera.png" alt="Camera GO · 分離與遮擋" loading=lazy><span aria-hidden="true"></span></div><figcaption>Camera GO · 分離與遮擋</figcaption></figure><figure><div class="evidence-frame" data-mark="windows"><img src="../../figures/E21/texture_k.png" alt="Ours · 窗框與磚帶局部變形" loading=lazy><span aria-hidden="true"></span></div><figcaption>Ours · 窗框與磚帶局部變形</figcaption></figure></div><p>沿同一實拍相機方向重投影同窗幾何，方框標出窗列。</p></section><section class="observed-metric"><h2>目前範圍的量測</h2><dl id="scopeMetrics" class="scope-metrics"></dl><p>間距以觀察相機到表面的距離為基準。數值限於對應點的取樣區域。</p></section>
-<details class="advanced"><summary>進階資料與診斷</summary><h2>相機姿態與閉環量測</h2><p>原始閉環影格 17 ↔ 432 與 GT 相差 89.4°、約 39.5 m。單獨替換這條閉環後，展示區影格的相對平移誤差由 1.43 m 降至 0.27 m。</p><p>這項診斷顯示原始閉環量測會影響展示區，局部退化可能同時涉及閉環與點的修正方式。</p><p>觀測窗 W17／W18。原色重投影的實拍影格為 431。</p><p><a href="../E22/?v=4">另看日光序列的閉環替換診斷</a></p></details>
-</main><script type="module" src="../../assets/ui/buildings.js?v=10"></script></body></html>
+<section id="surface" class="trial-evidence"><h2>窗列原色重投影</h2><div class="texture-grid" style="--comparisons:3"><figure><div class="evidence-frame" data-mark="windows"><img src="../../figures/E21/texture_pre.png" alt="Pre-LC · 窗列原貌" loading=lazy><span aria-hidden="true"></span></div><figcaption>Pre-LC · 窗列原貌</figcaption></figure><figure><div class="evidence-frame" data-mark="windows"><img src="../../figures/E21/texture_camera.png" alt="Camera GO · 分離與遮擋" loading=lazy><span aria-hidden="true"></span></div><figcaption>Camera GO · 分離與遮擋</figcaption></figure><figure><div class="evidence-frame" data-mark="windows"><img src="../../figures/E21/texture_k.png" alt="Ours · 窗框與磚帶局部變形" loading=lazy><span aria-hidden="true"></span></div><figcaption>Ours · 窗框與磚帶局部變形</figcaption></figure></div><p>沿同一實拍相機方向重投影同窗幾何，方框標出窗列。</p></section>
+<details class="advanced"><summary>進階資料與診斷</summary><section><h2>目前範圍的量測</h2><dl id="scopeMetrics" class="scope-metrics"></dl><p>間距以觀察相機到表面的距離為基準。數值限於對應點的取樣區域。</p></section><h2>相機姿態與閉環量測</h2><p>原始閉環影格 17 ↔ 432 與 GT 相差 89.4°、約 39.5 m。單獨替換這條閉環後，展示區影格的相對平移誤差由 1.43 m 降至 0.27 m。</p><p>這項診斷顯示原始閉環量測會影響展示區，局部退化可能同時涉及閉環與點的修正方式。</p><p>觀測窗 W17／W18。原色重投影的實拍影格為 431。</p><p><a href="../E22/?v=4">另看日光序列的閉環替換診斷</a></p></details>
+</main><script type="module" src="../../assets/ui/buildings.js?v=11"></script></body></html>

@@ -23,13 +23,12 @@ try {
     $('photo').src='../../figures/loops/south_gable/source.webp';
     $('photo').alt='South Building 正面實拍，綠框圈出兩窗共享的外牆';
     $('credit').href='https://colmap.github.io/datasets.html';$('credit').textContent='COLMAP · South Building · Christopher Zach';
-    $('observation0').textContent='綠框內窗框右側的亮邊，以及相鄰的磚面。';
-    $('observation1').textContent='切換修正前後，再開啟來源分色。青色是前一窗的重建，紫色是後一窗。局部範圍顯示兩窗對同一張照片的重建。';
-    $('observation2').textContent='窗框邊緣在修正後略有橫向錯開。';
-    $('observation3').textContent='同一帶的位移較明顯，磚面點覆到亮窗框前方。';
+    $('observeTarget').textContent='綠框內窗框右側的亮邊，以及相鄰的磚面。';
+    $('observeCameraGo').textContent='窗框邊緣在修正後略有橫向錯開。';
+    $('observeOurs').textContent='同一帶的位移較明顯，磚面點覆到亮窗框前方。';
     $('southLink').setAttribute('aria-current','page');$('roomLink').removeAttribute('aria-current');
     $('metricDetail').textContent='所選外牆上 '+m.facade_pairs.toLocaleString()+' 組同影像像素的重投影間距中位數，依 Pre-LC、Camera GO、Ours 為 '+m.reprojection_px.map(v=>v.toFixed(2)).join('、')+' 像素。這是重複預測在影像上的間距。';
-    $('observedMetric').hidden=false;
+    $('facadeMetrics').hidden=false;
     $('sourceDetail').textContent='比較 W'+String(m.window).padStart(2,'0')+' 與 W'+String(m.neighbor).padStart(2,'0')+'，兩窗各自重建實拍影格 '+m.anchor_frame+'。完整範圍每欄顯示 '+m.count.toLocaleString()+' 個取樣點。';
   }else{
     $('sourceDetail').textContent='觀測窗 W'+String(m.window).padStart(2,'0')+'。'+m.frames.length+' 個來源影格，每欄顯示 '+m.count.toLocaleString()+' 個取樣點。此案例評估指定隔板邊緣的外觀。';
