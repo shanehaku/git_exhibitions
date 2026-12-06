@@ -13,8 +13,8 @@
 <div class="labels"><span>Naive per-frame GO</span><span>Ours</span></div>
 <div id="stage"><div id="scene"></div><span id="message" role="status">載入點雲…</span></div>
 <div class="timeline"><button id="play" disabled>重播</button><label for="progress">PreLC</label><input type="range" id="progress" min="0" max="100" value="100" disabled aria-label="PreLC 到閉環端點"><span>LC</span><output id="progressValue" for="progress">100%</output></div>
-<div class="toolbar"><div role="group" aria-label="著色"><button data-color="rgb" aria-pressed="true">原色</button><button data-color="layer" aria-pressed="false">兩層分色</button><button data-color="lambda" aria-pressed="false">Activation λ</button></div><button id="reset">回正</button></div></section>
+<div class="toolbar"><div role="group" aria-label="著色"><button data-color="rgb" aria-pressed="true">原色</button><button data-color="layer" aria-pressed="false">兩層分色</button><button data-color="lambda" aria-pressed="false">逐幀／Activation λ</button></div><button id="reset">回正</button></div></section>
 <aside><figure><img id="photo" src="../../figures/loops/freiburg1_room/source.webp" alt="辦公室隔板的中幀實拍"><figcaption><a id="credit" href="https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg1_room">TUM RGB-D · Freiburg 1 Room</a></figcaption></figure>
 <div class="numbers"><h2 id="look">看紅盒旁的木隔板</h2><p id="finding">沿隔板長邊看，將拉桿從 PreLC 推到 LC。左窗的邊緣變厚，右窗較集中。</p><label for="pointSize">點徑</label> <output id="pointValue" for="pointSize">5 px</output><input id="pointSize" type="range" min="2" max="10" step=".5" value="5"></div></aside></div>
 <div class="footer"><div id="legend" aria-live="polite">原始影像色彩</div><small id="follow"></small></div></main>
-<script type="module" src="../../assets/ui/rgb-loops.js?v=5"></script></body></html>
+<script type="module" src="../../assets/ui/rgb-loops.js?v=6"></script></body></html>

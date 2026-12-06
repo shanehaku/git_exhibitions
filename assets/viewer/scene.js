@@ -9,6 +9,13 @@ const fitBox = descriptor => new THREE.Box3(vec(descriptor.bounds[0]),vec(descri
 const rgbLinear = Float32Array.from({length:256},(_,i)=>THREE.ColorManagement.toWorkingColorSpace(new THREE.Color(i/255,0,0),THREE.SRGBColorSpace).r);
 const palette = ['#58c4bd','#be8eff','#eab66f','#71a9f5','#f091ab','#8ac295','#ef885f','#9b9eda'].map(c=>new THREE.Color(c));
 const heat = ['#26375e','#317fa8','#5bcbbf','#f7ca78','#dd6d51'].map(c=>new THREE.Color(c));
+const framePalette = new Map();
+
+function frameColor(index) {
+  // Advance by the golden-ratio fraction to separate consecutive frames without cycling the layer palette.
+  if(!framePalette.has(index)) framePalette.set(index,new THREE.Color().setHSL(.48+index*.61803398875,.74,.63,THREE.SRGBColorSpace));
+  return framePalette.get(index);
+}
 
 function destroy(group) {
   group.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
@@ -219,7 +226,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   const attrFor=(method,key)=>method?.attributes?.[key]||m.attributes?.[key];
   function colors(key,data,position,base,id,d,tintValues) {
     const count=position.length/3, out=new Float32Array(count*3),c=new THREE.Color();
-    const categorical=['within_layer','layer','window','source','occurrence','frame','group','component','segment','physical_rgb'];
+    const categorical=['within_layer','layer','window','source','occurrence','group','component','segment','physical_rgb'];
     const range=m.color_scales?.[key]||d?.bounds||[0,1], denominator=Math.max(1e-12,range[1]-range[0]);
     const tinted=key==='tinted'||key==='tinted_lambda';
     for(let i=0;i<count;i++) {
@@ -239,7 +246,8 @@ export async function createScene(container,m,apiNotify=()=>{}) {
       if(key==='displacement' && base) {
         const j=3*i;const delta=Math.hypot(position[j]-base[j],position[j+1]-base[j+1],position[j+2]-base[j+2]);
         const t=Math.min(4,4*delta/Math.max(baseSpan*.1,1e-12)),k=Math.min(3,Math.floor(t));c.copy(heat[k]).lerp(heat[k+1],t-k);
-      } else if(key==='survey_error' && data?.[i]<0) c.set('#35434a');
+      } else if(key==='frame'&&data) c.copy(frameColor(data[i]));
+      else if(key==='survey_error' && data?.[i]<0) c.set('#35434a');
       else if(categorical.includes(key)&&data) c.copy(palette[Math.abs(data[i])%palette.length]);
       else if(data && d.stride===data.BYTES_PER_ELEMENT) {
         const t=4*THREE.MathUtils.clamp(key==='lambda'?data[i]:(key==='strain'&&id!=='k'?0:(data[i]-range[0])/denominator),0,1),k=Math.min(3,Math.floor(t));c.copy(heat[k]).lerp(heat[k+1],t-k);
@@ -254,7 +262,11 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   async function loadModel(method,base,signal,used,baseline,pairs) {
     const load=d=>binary(d,signal,used);
     const attrs={...(m.attributes||{}),...(method.attributes||{})};
-    const selectedColor=m.regional && state.color==='strain' && method.method_id!=='k'?'rgb':state.color;
+    let selectedColor=state.color;
+    if(method.method_id!=='k') {
+      if(selectedColor==='lambda'||selectedColor==='tinted_lambda') selectedColor=attrs.frame?'frame':'rgb';
+      else if(m.regional&&selectedColor==='strain') selectedColor='rgb';
+    }
     const layerKey=state.roi==='within_mask'?'within_layer':attrs.layer?'layer':'source';
     const tintKey=selectedColor==='tinted'?layerKey:selectedColor==='tinted_lambda'?'lambda':null;
     const keys=tintKey?['rgb',tintKey]:[selectedColor];
@@ -602,7 +614,9 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     return {fps,pointSize:state.size,visiblePoints,points:visiblePoints,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,
       memory:{...renderer.info.memory},drawCalls:renderer.info.render.calls,arrays:cache.size,
       bytes:[...cache.values()].reduce((s,a)=>s+a.byteLength,0),time:lastMs,method:state.id,mode:state.mode,
-      alpha:state.alpha,observer:track?.label,eyePositions:current.map(model=>panelCamera(model).position.toArray()),shownMethods:current.map(model=>model.id),camera:{position:camera.position.toArray(),up:camera.up.toArray(),target:controls.target.toArray(),fov:camera.fov,zoom:camera.zoom,near:camera.near,far:camera.far}};
+      alpha:state.alpha,observer:track?.label,eyePositions:current.map(model=>panelCamera(model).position.toArray()),
+      shownMethods:current.map(model=>model.id),shownColors:current.map(model=>model.key),
+      camera:{position:camera.position.toArray(),up:camera.up.toArray(),target:controls.target.toArray(),fov:camera.fov,zoom:camera.zoom,near:camera.near,far:camera.far}};
   }
   function dispose() {
     if(closed) return;

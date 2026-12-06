@@ -1,4 +1,4 @@
-import {createScene} from '../viewer/scene.js';
+import {createScene} from '../viewer/scene.js?v=6';
 const $=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[data-color]')];
 const progress=$('progress'),play=$('play'),size=$('pointSize');
@@ -35,12 +35,14 @@ try {
   }
   await viewer.setPreset('presentation');
   const layer=south?'青色 W05 · 紫色 W06，同一張實拍的兩次重建。':'青色為前五幀，紫色為後四幀。';
-  const descriptions={rgb:'原始影像色彩',layer,lambda:'Ours 逐點 Activation λ · 藍 0 → 紅 1'};
+  const legend=$('legend');
+  const descriptions={rgb:'原始影像色彩',layer};
   let queue=Promise.resolve(),color='rgb';
   async function select(key){
     await viewer.setROI(scope);await viewer.setColor(key);color=key;
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.color===key));
-    $('legend').textContent=descriptions[key];
+    if(key==='lambda')legend.innerHTML='<span>左窗 · 逐幀分色</span><span>右窗 · Ours λ　0 <i class="scale" aria-hidden="true"></i> 1</span>';
+    else legend.textContent=descriptions[key];
   }
   function act(fn){queue=queue.then(fn).catch(e=>{$('message').textContent=e.message;});}
   for(const b of buttons)b.onclick=()=>act(async()=>{

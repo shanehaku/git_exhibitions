@@ -9,7 +9,7 @@ try {
   const response=await fetch(document.body.dataset.manifest);
   if(!response.ok) throw Error('無法取得案例資料');
   const m=await response.json();
-  const {createScene}=await import('../viewer/scene.js');
+  const {createScene}=await import('../viewer/scene.js?v=6');
   const viewer=await createScene(query('#scene'),m,e=>{if(e.error) fail(Error(e.error));});
   const size=query('#pointSize');
   document.body.dataset.layout='split';
@@ -73,7 +73,7 @@ try {
       const names=within?m.within_labels:m.layer_labels;
       legend.textContent='青色 '+names[0]+' · 紫色 '+names[1];
     }
-    if(key==='lambda')legend.innerHTML='Ours 逐點 Activation λ　0 <i class="scale"></i> 1　兩窗共用權重';
+    if(key==='lambda')legend.innerHTML='<span>左窗 · 逐幀分色</span><span>右窗 · Ours λ　0 <i class="scale" aria-hidden="true"></i> 1</span>';
   }
   // Serialize data/color/filter changes so a slow fetch cannot repaint a newer user selection.
   let queue=Promise.resolve();
