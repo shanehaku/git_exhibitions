@@ -1,5 +1,5 @@
 import {Vector3} from 'three';
-import {protocol} from './activation.js?v=9';
+import {protocol} from './activation.js?v=10';
 
 export function cameraOverlay(container,root,path,signal){
   let data, request, canvas, context, enabled=false;
@@ -56,9 +56,14 @@ export function cameraOverlay(container,root,path,signal){
         ctx.strokeStyle='#E3E9F0';ctx.lineWidth=control?3.8:1.9;ctx.globalAlpha=control?.85:.48;ctx.stroke();
         ctx.lineWidth=control?2.1:1;ctx.strokeStyle=palette[frame.role];ctx.globalAlpha=1;ctx.stroke();
         ctx.beginPath();ctx.arc(...center,control?4:2.1,0,2*Math.PI);ctx.fillStyle=palette[frame.role];ctx.fill();
-        if(frame.lc||frame.attachment){
+        if(frame.lc){
           ctx.beginPath();ctx.arc(...center,control?7:5,0,2*Math.PI);ctx.strokeStyle=palette.lc;ctx.lineWidth=2;
-          if(!frame.lc)ctx.setLineDash([2,2]);
+          ctx.stroke();
+        }
+        if(frame.attachment){
+          const r=control||frame.lc?10:7;
+          ctx.beginPath();ctx.rect(center[0]-r,center[1]-r,2*r,2*r);
+          ctx.strokeStyle=palette.lc;ctx.lineWidth=2;ctx.setLineDash([3,2]);
           ctx.stroke();ctx.setLineDash([]);
         }
       }
@@ -78,7 +83,8 @@ export function cameraOverlay(container,root,path,signal){
       if(canvas)canvas.hidden=!enabled;
     },
     async supports(){return (await load()).flatMap(g=>[g.early,g.late]);},
-    stats(){return {cameras:enabled,trajectory:enabled,frames:data?.reduce((n,g)=>n+g.cameras.length,0)||0};},
+    stats(){return {cameras:enabled,trajectory:enabled,frames:data?.reduce((n,g)=>n+g.cameras.length,0)||0,
+      lc:Boolean(data?.some(g=>g.cameras.some(f=>f.lc))),attachment:Boolean(data?.some(g=>g.cameras.some(f=>f.attachment)))};},
     dispose(){canvas?.remove();}
   };
 }

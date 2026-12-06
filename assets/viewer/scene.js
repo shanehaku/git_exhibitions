@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { TrackballControls } from './TrackballControls.js';
-import {activationColor,activationHex,protocol} from './activation.js?v=9';
-import {cameraOverlay} from './camera-overlay.js?v=9';
+import {activationColor,activationHex,hasReferenceLambda,protocol,sourceColors} from './activation.js?v=10';
+import {cameraOverlay} from './camera-overlay.js?v=10';
 
 const root = new URL('../../',import.meta.url);
 const types = {uint8:Uint8Array,int8:Int8Array,uint16:Uint16Array,int16:Int16Array,uint32:Uint32Array,int32:Int32Array,float32:Float32Array,float64:Float64Array};
@@ -9,7 +9,7 @@ const vec = (arr, i=0) => new THREE.Vector3().fromArray(arr, i*3);
 const boxOf = points => new THREE.Box3().setFromPoints(points.map(p=>vec(p)));
 const fitBox = descriptor => new THREE.Box3(vec(descriptor.bounds[0]),vec(descriptor.bounds[1]));
 const rgbLinear = Float32Array.from({length:256},(_,i)=>THREE.ColorManagement.toWorkingColorSpace(new THREE.Color(i/255,0,0),THREE.SRGBColorSpace).r);
-const palette = ['#58c4bd','#be8eff','#eab66f','#71a9f5','#f091ab','#8ac295','#ef885f','#9b9eda'].map(c=>new THREE.Color(c));
+const palette = [...sourceColors,'#eab66f','#71a9f5','#f091ab','#8ac295','#ef885f','#9b9eda'].map(c=>new THREE.Color(c));
 const heat = ['#34425D','#526DA9','#928AC4','#D992B9','#F6C285'].map(c=>new THREE.Color(c));
 const strain=protocol.strain.srgb.map(c=>new THREE.Color(c));
 const framePalette = new Map();
@@ -246,7 +246,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
         }
         continue;
       }
-      if(key==='lambda') activationColor(data?.[i],c);
+      if(key==='lambda'||key==='reference_lambda') activationColor(data?.[i],c);
       else if(key==='support') c.set(protocol.support.background);
       else if(key==='strain'){
         const t=2*THREE.MathUtils.clamp(data?.[i]||0,0,1),j=Math.min(1,Math.floor(t));
@@ -272,13 +272,12 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     const load=d=>binary(d,signal,used);
     const attrs={...(m.attributes||{}),...(method.attributes||{})};
     let selectedColor=state.color;
-    if(method.method_id!=='k') {
-      if(selectedColor==='lambda'||selectedColor==='tinted_lambda') selectedColor=attrs.frame?'frame':'rgb';
-
-    }
+    if(selectedColor==='lambda'&&method.method_id!=='k') selectedColor=attrs.frame?'frame':'rgb';
+    const valueKey=selectedColor==='reference_lambda'?'lambda':selectedColor;
+    if(selectedColor==='reference_lambda') attrs.lambda=m.attributes.lambda;
     const layerKey=state.roi==='within_mask'?'within_layer':attrs.layer?'layer':'source';
     const tintKey=selectedColor==='tinted'?layerKey:null;
-    const keys=tintKey?['rgb',tintKey]:[selectedColor];
+    const keys=tintKey?['rgb',tintKey]:[valueKey];
     if(selectedColor==='strain')keys.push('hotspot');
     if(state.source!=='all') keys.push(attrForSource(method));
     if(state.roi!=='all') keys.push(state.roi);
@@ -302,7 +301,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     const pos=new THREE.BufferAttribute(work ? xyz.slice():xyz,3);
     const points=shape(own,pos,null,state.size,ids);
     const key=selectedColor;
-    const colored=colors(key,tintKey?data.rgb:data[key],xyz,base,method.method_id,attrs[key],key==='strain'?data.hotspot:data[tintKey]);
+    const colored=colors(key,tintKey?data.rgb:data[valueKey],xyz,base,method.method_id,attrs[valueKey],key==='strain'?data.hotspot:data[tintKey]);
     points.geometry.setAttribute('color',new THREE.BufferAttribute(colored,3));
     points.geometry.computeBoundingSphere();
     if(key==='support'){
@@ -656,7 +655,12 @@ export async function createScene(container,m,apiNotify=()=>{}) {
       selectedGeneration++;pickRequest?.abort();
       return set('id',id);
     },
-    setMode:mode=>set('mode',['single','split','triple','overlay'].includes(mode)?mode:'single'),setColor:key=>set('color',key==='tinted_lambda'?'lambda':key),setCameraOverlay:cameraLayer.set,
+    setMode:mode=>set('mode',['single','split','triple','overlay'].includes(mode)?mode:'single'),
+    setColor:(key,display)=>{
+      if(key==='reference_lambda'&&!hasReferenceLambda(m))throw Error('尚無一致的原生點身份可共用參考 λ');
+      if(display){state.roi=display.roi;state.source=display.source??'all';state.sourceKey='frame';}
+      return set('color',key==='tinted_lambda'?'lambda':key);
+    },setCameraOverlay:cameraLayer.set,
     overlay:(label,on)=>{if(on)state.overlays.add(label);else state.overlays.delete(label);return refresh();},
     setPairs:(start,count)=>{const n=m.pairs?.count||0;start=THREE.MathUtils.clamp(Math.floor(start)||0,0,n);return set('pairs',[start,THREE.MathUtils.clamp(Math.floor(count)||0,0,n-start)]);},
     setAlpha:a=>{if(m.capabilities.point_morph){state.alpha=THREE.MathUtils.clamp(+a,0,1);applyAlpha();}

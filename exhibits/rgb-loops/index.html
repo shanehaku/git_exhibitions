@@ -1,20 +1,49 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>辦公室隔板 · 局部解離</title>
-<link rel="stylesheet" href="../../assets/ui/buildings.css?v=9"><link rel="stylesheet" href="../../assets/ui/rgb-loops.css?v=5">
+<title>辦公室隔板｜局部表面接續 · Camera GO × Ours</title>
+<link rel="stylesheet" href="../../assets/ui/buildings.css?v=10"><link rel="stylesheet" href="../../assets/ui/rgb-loops.css?v=10">
 <script type="importmap">{"imports":{"three":"../../assets/viewer/three.module.js"}}</script></head>
-<body><header><strong>PreLC <i>／</i> GO <i>／</i> Ours</strong><nav aria-label="展示案例"><span class="case-group"><small>GO 破壞局部，Ours 保留</small><span><a id="roomLink" href="../../exhibits/rgb-loops/?scene=freiburg1_room" aria-current="page">辦公室隔板</a></span></span><span class="case-group"><small>Ours 失敗</small><span><a id="E15" href="../../exhibits/E15/">磚面扭曲</a><a id="southLink" href="../../exhibits/rgb-loops/?scene=south_gable">南樓錯位</a></span></span><span class="case-group"><small>兩種方法都失敗</small><span><a id="E21" href="../../exhibits/E21/">庭院窗列</a></span></span></nav></header>
-<main><div class="heading"><div><p id="meta">Freiburg 1 · W02 · 9 張實拍</p><h1 id="title">辦公室隔板</h1></div></div>
-<div class="workbench"><section class="panel" aria-label="雙窗同步比較">
-<div id="viewScope" class="view-scope" role="group" aria-label="展示範圍" hidden>
-<label><input id="scopeFocus" type="radio" name="viewScope" value="focus" checked><span>錯誤結構</span></label>
-<label><input id="scopeAll" type="radio" name="viewScope" value="all"><span>完整兩窗</span></label>
-</div>
-<div class="labels"><span>Naive per-frame GO</span><span>Ours</span></div>
+<body><header><strong>閉環後的局部結構</strong><nav aria-label="展示案例"><a id="roomLink" href="../../exhibits/rgb-loops/?scene=freiburg1_room" aria-current="page">局部接續改善</a><a id="E15" href="../../exhibits/E15/">局部形狀扭曲</a><a id="southLink" href="../../exhibits/rgb-loops/?scene=south_gable">跨窗錯位</a><a id="E21" href="../../exhibits/E21/">分離與扭曲</a></nav></header>
+<main>
+<div class="heading"><div><p id="meta">TUM RGB-D · Freiburg 1 Room</p><h1 id="title">辦公室隔板｜局部表面接續</h1></div></div>
+<section class="comparison" aria-label="比較條件">
+<dl class="method-definitions">
+<div><dt>Pre-LC</dt><dd>閉環修正前的原生點雲，作為共同起點。</dd></div>
+<div><dt>Camera GO</dt><dd>依來源影格的相機修正搬運該影格的點。</dd></div>
+<div><dt>Ours</dt><dd>依點在原生三維空間的位置分配控制變換。</dd></div>
+</dl>
+<p>兩欄共用一次推論的原生點、點的對應關係、同一組 GO 控制變換與修正後相機，並同步使用同一觀察視角。</p>
+<details><summary>比較條件詳情</summary><p>兩欄使用同一份影格位置與原生像素索引，並按相同條件取樣。相機疊圖由封存姿態與同一組圖解重播。歷史檔案未保存兩種方法各自匯出的全套姿態，無法逐檔驗證。</p></details>
+</section>
+<div class="workbench" id="interactive"><section class="panel" aria-label="操作點雲">
+<div class="instructions"><h2>操作點雲</h2><ol>
+<li>調整修正進度</li><li>拖曳旋轉、滾輪縮放兩欄</li><li>切換著色模式</li><li>開關相機與軌跡</li><li id="scopeGuide">在局部範圍與完整點雲之間切換</li></ol></div>
+<div id="viewScope" class="view-scope scope" role="group" aria-label="顯示範圍" hidden>
+<label><input id="scopeFocus" type="radio" name="viewScope" value="focus" checked><span>共視外牆</span></label>
+<label><input id="scopeAll" type="radio" name="viewScope" value="all"><span>完整兩窗</span></label></div>
+<div class="labels"><span><small>左側</small> Camera GO</span><span><small>右側</small> Ours</span></div>
 <div id="stage"><div id="scene"></div><span id="message" role="status">載入點雲…</span></div>
-<div class="timeline"><button id="play" disabled>重播</button><label for="progress">PreLC</label><input type="range" id="progress" min="0" max="100" value="100" disabled aria-label="PreLC 到閉環端點"><span>LC</span><output id="progressValue" for="progress">100%</output></div>
-<div class="toolbar"><div role="group" aria-label="著色"><button data-color="rgb" aria-pressed="true">原色</button><button data-color="layer" aria-pressed="false">兩層分色</button><button data-color="lambda" aria-pressed="false">逐幀／Activation λ</button></div><button id="reset">回正</button></div></section>
-<aside><figure><img id="photo" src="../../figures/loops/freiburg1_room/source.webp" alt="辦公室隔板的中幀實拍"><figcaption><a id="credit" href="https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg1_room">TUM RGB-D · Freiburg 1 Room</a></figcaption></figure>
-<div class="numbers"><h2 id="look">看紅盒旁的木隔板</h2><p id="finding">沿隔板長邊看，將拉桿從 PreLC 推到 LC。左窗的邊緣變厚，右窗較集中。</p><label for="pointSize">點徑</label> <output id="pointValue" for="pointSize">5 px</output><input id="pointSize" type="range" min="2" max="10" step=".5" value="5"></div></aside></div>
-<div class="footer"><div id="legend" aria-live="polite">原始影像色彩</div><small id="follow"></small></div></main>
-<script type="module" src="../../assets/ui/rgb-loops.js?v=9"></script></body></html>
+<div class="timeline" role="group" aria-label="修正進度">
+<button id="play" type="button" disabled>重播</button>
+<button data-progress="0" type="button" disabled>修正前（0%）</button>
+<input type="range" id="progress" min="0" max="100" value="100" disabled aria-label="修正進度" aria-describedby="progressHint">
+<button data-progress="100" type="button" disabled>修正後（100%）</button>
+<output id="progressValue" for="progress">100%</output>
+</div>
+<p class="progress-hint" id="progressHint">顯示已保存修正結果之間的位移插值。</p>
+<div class="toolbar"><div role="group" aria-label="著色" aria-describedby="legend">
+<button type="button" data-color="rgb" aria-pressed="true">原色</button>
+<button type="button" data-color="layer" aria-pressed="false">來源分色</button>
+<button type="button" data-color="lambda" aria-pressed="false">Activation λ</button>
+</div></div>
+<p id="supportNote" class="progress-hint" hidden>Early／Late supports 顯示於修正前的原生幾何。此模式暫停播放並展開完整範圍。切換著色模式可回到先前的範圍與進度。</p>
+<div id="legend" aria-live="polite">影像原色，用於比較表面與紋理。</div>
+<div class="display-controls"><label>點徑 <input id="pointSize" type="range" min="2" max="9" step=".5" value="5"><output id="pointValue" for="pointSize">5 px</output></label><button id="reset" type="button">回正視角</button></div>
+</section><aside class="case-observation" aria-labelledby="observationTitle">
+<h2 id="observationTitle">實際觀察</h2>
+<figure><img src="../../figures/loops/freiburg1_room/source.webp" alt="紅盒旁木隔板的實拍" id="photo"><figcaption><a id="credit" href="https://webshare.cvg.cit.tum.de/g/rgbd/dataset/#freiburg1_room">TUM RGB-D · Freiburg 1 Room</a></figcaption></figure>
+<dl><div><dt>觀察位置</dt><dd id="observation0">紅盒旁木隔板的長邊。</dd></div><div><dt>操作方式</dt><dd id="observation1">用預設俯視角，在原色模式切換修正前與修正後。</dd></div><div><dt>Camera GO</dt><dd id="observation2">多個影格的預測邊緣在這一帶散開，隔板長邊變厚。</dd></div><div><dt>Ours</dt><dd id="observation3">同一段長邊較集中，這項觀察限於圖中的隔板。</dd></div></dl>
+</aside></div>
+<section class="observed-metric" id="observedMetric" hidden><h2>外牆像素對照</h2><p id="metricDetail"></p></section>
+<details class="advanced"><summary>進階資料與診斷</summary><p id="sourceDetail"></p><p id="follow"></p></details>
+</main><script type="module" src="../../assets/ui/rgb-loops.js?v=10"></script></body></html>

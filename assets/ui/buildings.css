@@ -46,3 +46,58 @@
 .camera-key i.trajectory{width:14px;height:0;border-top:1px dashed #c3ceda;border-radius:0}
 .strain-key i{width:100px;height:8px}
 @media(max-width:430px){.activation-ticks{font-size:.65rem;gap:3px}.camera-key{gap:4px 8px}}
+
+main{padding-bottom:30px}
+header strong{white-space:nowrap}
+.comparison{margin-bottom:16px}
+.method-definitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:0}
+.method-definitions>div{border-inline-start:2px solid #a1b99f;padding-inline-start:10px}
+.method-definitions dt{font-weight:700}
+.method-definitions dd,.case-observation dd,.scope-metrics dd{margin:0}
+.method-definitions dd,.comparison p,.comparison details{font-size:.86rem;line-height:1.5}
+.comparison p{margin:8px 0 4px}
+summary{cursor:pointer;color:#285043;font-weight:650}
+.workbench{grid-template-columns:minmax(0,1fr) clamp(240px,22vw,330px)}
+.instructions{padding:8px 12px;background:#1b303a;color:#dce7df}
+.instructions h2{font-size:.89rem;margin-bottom:4px}
+.instructions ol{display:flex;flex-wrap:wrap;column-gap:1.65em;row-gap:2px;padding-inline-start:1.35em;margin:0;font-size:.78rem}
+.labels small{color:#b3caca;margin-inline-end:.3em}
+#stage{height:clamp(320px,46vh,660px)}
+.timeline{gap:6px}
+.timeline button:not(#play){border:1px solid #728580;white-space:nowrap}
+.panel button:disabled{opacity:.55;cursor:default}
+.progress-hint{padding:3px 12px 6px;margin:0;color:#c7d7d8;background:#1b303a;font-size:.77rem;line-height:1.55}
+.toolbar{justify-content:flex-start;padding-bottom:5px}
+.camera-controls{margin:3px 12px 8px}
+.camera-key i.attachment{background:none;border:1px dashed var(--marker);border-radius:0}
+#legend{display:flex;flex-wrap:wrap;gap:7px 14px;border-top:1px solid #34434c;padding:8px 12px;color:#ecf1ee;line-height:1.45}
+.activation-description{flex-basis:100%}
+.source-key{display:inline-flex;align-items:center;gap:5px}
+.source-key .swatch{display:inline-block;border:1px solid #e0ebe6}
+.display-controls{flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #34434c}
+.display-controls button{font-size:.78rem;border-color:#586b70}
+.case-observation{gap:8px}
+.case-observation dl,.scope-metrics{display:grid;gap:7px;font-size:.86rem;line-height:1.5;margin:0}
+.case-observation dt,.scope-metrics dt{font-weight:700}
+.observed-metric,.advanced{border-top:1px solid #c4ccc3;margin-top:18px;padding-top:10px}
+.observed-metric p,.advanced p{font-size:.86rem;line-height:1.55;max-width:90ch;margin:5px 0}
+.advanced summary{font-size:1rem}
+.advanced h2{margin:14px 0 4px}
+#surface.trial-evidence{margin:18px 0 10px}
+@media(max-width:760px){
+  .workbench{grid-template-columns:1fr;gap:13px}
+  .case-observation{display:block}
+  .case-observation figure{max-width:350px;margin:6px 0}
+  .case-observation dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #stage{height:clamp(235px,39svh,420px)}
+  .instructions ol{display:block}
+  .instructions li{margin-bottom:2px}
+  .timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:6px 8px}
+  .timeline button{font-size:.73rem;padding:4px}
+  .timeline [data-progress="0"]{grid-column:1;grid-row:1}
+  .timeline [data-progress="100"]{grid-column:3;grid-row:1}
+  .timeline #progress{grid-column:2;grid-row:1;width:100%;margin:0}
+  .timeline #play{grid-column:1}
+  .timeline #progressValue{grid-column:3}
+}
+@media(max-width:440px){.method-definitions{grid-template-columns:1fr;gap:5px}.method-definitions>div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:5px}.method-definitions dd{font-size:.79rem}}

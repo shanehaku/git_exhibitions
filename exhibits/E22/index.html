@@ -1,19 +1,47 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>日光磚牆 · 閉環修正診斷</title>
-<link rel="stylesheet" href="../../assets/ui/buildings.css?v=9">
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日光拱門｜閉環替換診斷 · Camera GO × Ours</title>
+<link rel="stylesheet" href="../../assets/ui/buildings.css?v=10">
 <script type="importmap">{"imports":{"three":"../../assets/viewer/three.module.js"}}</script></head>
-<body data-manifest="../../manifests/exhibits/E22.json" data-focus-scope="cross">
-<header><strong>PreLC <i>／</i> GO <i>／</i> Ours</strong><nav aria-label="試播資料集"><span class="case-group"><small>GO 破壞局部，Ours 保留</small><span><a id="roomLink" href="../../exhibits/rgb-loops/?scene=freiburg1_room">辦公室隔板</a></span></span><span class="case-group"><small>Ours 失敗</small><span><a id="E15" href="../../exhibits/E15/">磚面扭曲</a><a id="southLink" href="../../exhibits/rgb-loops/?scene=south_gable">南樓錯位</a></span></span><span class="case-group"><small>兩種方法都失敗</small><span><a id="E21" href="../../exhibits/E21/">庭院窗列</a></span></span></nav></header>
-<main><div class="heading"><h1>日光磚牆 · 閉環修正診斷</h1></div>
-<section id="surface" class="trial-evidence" aria-label="原色對照"><p class="observation">上方顯示原始閉環與 GT 輔助閉環的診斷。下方兩種方法的原色差異不明顯。</p>
-<div class="texture-grid" style="--comparisons:2"><figure><div class="evidence-frame" data-mark="doorway"><img src="../../figures/E22/closure-original.webp" alt="原始閉環的 GO · 門洞重影"><span aria-hidden="true"></span></div><figcaption>原始閉環的 GO · 門洞重影</figcaption></figure><figure><div class="evidence-frame" data-mark="doorway"><img src="../../figures/E22/closure-gt.webp" alt="GT 輔助閉環的 GO · 門洞露出"><span aria-hidden="true"></span></div><figcaption>GT 輔助閉環的 GO · 門洞露出</figcaption></figure></div>
-<p class="evidence-basis">同一批 RGB 911 的兩窗點，使用相同方向與縮放。 <a href="#interactive">操作點雲</a></p></section>
-<div class="workbench" id="interactive"><section class="panel" aria-label="同步相機的資料集比較"><div class="scope trial-scope" role="group" aria-label="顯示範圍"><button data-scope="cross" aria-pressed="true">拱門重疊</button><button data-scope="all" aria-pressed="false">完整兩窗</button></div><div class="labels"><span>Naive per-frame GO</span><span>Ours</span></div>
+<body data-manifest="../../manifests/exhibits/E22.json" data-focus-scope="cross"><header><strong>閉環後的局部結構</strong><nav aria-label="展示案例"><a id="roomLink" href="../../exhibits/rgb-loops/?scene=freiburg1_room">局部接續改善</a><a id="E15" href="../../exhibits/E15/">局部形狀扭曲</a><a id="southLink" href="../../exhibits/rgb-loops/?scene=south_gable">跨窗錯位</a><a id="E21" href="../../exhibits/E21/">分離與扭曲</a></nav></header>
+<main>
+<div class="heading"><div><p id="meta">Oxford Spires · Keble-05</p><h1 id="title">日光拱門｜閉環替換診斷</h1></div></div>
+<section class="comparison" aria-label="比較條件">
+<dl class="method-definitions">
+<div><dt>Pre-LC</dt><dd>閉環修正前的原生點雲，作為共同起點。</dd></div>
+<div><dt>Camera GO</dt><dd>依來源影格的相機修正搬運該影格的點。</dd></div>
+<div><dt>Ours</dt><dd>依點在原生三維空間的位置分配控制變換。</dd></div>
+</dl>
+<p>兩欄共用一次推論的原生點、點的對應關係、同一組 GO 控制變換與修正後相機，並同步使用同一觀察視角。 本頁互動使用既有的 GT 輔助閉環結果。</p>
+<details><summary>比較條件詳情</summary><p>兩欄使用同一份影格位置與原生像素索引，並按相同條件取樣。相機疊圖由封存姿態與同一組圖解重播。歷史檔案未保存兩種方法各自匯出的全套姿態，無法逐檔驗證。</p></details>
+</section>
+<div class="workbench" id="interactive"><section class="panel" aria-label="操作點雲">
+<div class="instructions"><h2>操作點雲</h2><ol>
+<li>調整修正進度</li><li>拖曳旋轉、滾輪縮放兩欄</li><li>切換著色模式</li><li>開關相機與軌跡</li><li id="scopeGuide">在局部範圍與完整點雲之間切換</li></ol></div>
+<div class="scope trial-scope" role="group" aria-label="顯示範圍"><button type="button" data-scope="cross" aria-pressed="true">共視拱門</button><button type="button" data-scope="all" aria-pressed="false">完整兩窗</button></div>
+<div class="labels"><span><small>左側</small> Camera GO</span><span><small>右側</small> Ours</span></div>
 <div id="stage"><div id="scene"></div><span id="message" role="status">載入點雲…</span></div>
-<div class="timeline" ><button id="play" disabled>播放</button><label for="progress">pre-LC</label><input type="range" id="progress" min="0" max="100" value="0" disabled aria-label="端點位移進度"><output id="progressValue" for="progress">0%</output></div>
-<div class="display-controls"><label>點徑 <input id="pointSize" type="range" min="2" max="9" step=".5" value="4.5"><output id="pointValue">4.5 px</output></label></div><div class="toolbar"><div role="group" aria-label="著色"><button data-color="rgb" aria-pressed="true">原色</button><button data-color="layer" aria-pressed="false">兩層分色</button><button data-color="lambda" aria-pressed="false">逐幀／Activation λ</button></div></div></section>
-<aside><figure><img id="regionPhoto" data-root="../../" src="../../figures/E22/boundary.jpg" alt="建築實拍，綠框為比較範圍"><figcaption><a href="https://huggingface.co/datasets/ori-drs/oxford_spires_dataset">Oxford Spires · Oxford Robotics Institute</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption></figure>
-<div class="numbers trial"><p>下方互動模型使用 GT 輔助閉環。選「兩層分色」可辨認拱門的兩次重建。</p><details><summary>量測與閉環來源</summary><p class="pose-note">閉環 RGB 146 ↔ 925 與 GT 相差 1.5°、約 14.2 m。此頁以 GT 修正八條閉環後，重算 GO 與 Ours。</p><dl></dl><details><summary>相機姿態查核</summary><p>單獨修正這條閉環，展示區兩影格的相對平移誤差從 0.43 m 降至 0.11 m。原圖同窗間距（PreLC／GO／Ours）為 1.50%／7.60%／1.80%。</p></details></details></div></aside></div>
-<div class="footer"><div id="legend" aria-live="polite">原始影像色彩</div><small>跟隨 RGB 911 · W37 · source 948 · 端點插值 · 拖曳旋轉，滾輪縮放</small></div>
-<button id="allFrames" aria-pressed="true" hidden>全部影格</button>
-</main><script type="module" src="../../assets/ui/buildings.js?v=9"></script></body></html>
+<div class="timeline" role="group" aria-label="修正進度">
+<button id="play" type="button" disabled>重播</button>
+<button data-progress="0" type="button" disabled>修正前（0%）</button>
+<input type="range" id="progress" min="0" max="100" value="100" disabled aria-label="修正進度" aria-describedby="progressHint">
+<button data-progress="100" type="button" disabled>修正後（100%）</button>
+<output id="progressValue" for="progress">100%</output>
+</div>
+<p class="progress-hint" id="progressHint">顯示已保存修正結果之間的位移插值。</p>
+<div class="toolbar"><div role="group" aria-label="著色" aria-describedby="legend">
+<button type="button" data-color="rgb" aria-pressed="true">原色</button>
+<button type="button" data-color="layer" aria-pressed="false">來源分色</button>
+<button type="button" data-color="lambda" aria-pressed="false">Activation λ</button>
+</div></div>
+<p id="supportNote" class="progress-hint" hidden>Early／Late supports 顯示於修正前的原生幾何。此模式暫停播放並展開完整範圍。切換著色模式可回到先前的範圍與進度。</p>
+<div id="legend" aria-live="polite">影像原色，用於比較表面與紋理。</div>
+<div class="display-controls"><label>點徑 <input id="pointSize" type="range" min="2" max="9" step=".5" value="4.5"><output id="pointValue" for="pointSize">4.5 px</output></label></div>
+</section><aside class="case-observation" aria-labelledby="observationTitle">
+<h2 id="observationTitle">實際觀察</h2>
+<figure><img src="../../figures/E22/boundary.jpg" alt="觀察範圍的建築實拍" id="regionPhoto" data-root="../../"><figcaption><a href="https://huggingface.co/datasets/ori-drs/oxford_spires_dataset">Oxford Spires · Keble-05</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption></figure>
+<dl><div><dt>觀察位置</dt><dd id="observation0">綠框內的拱門開口與門框。</dd></div><div><dt>操作方式</dt><dd id="observation1">互動畫面使用 GT 輔助閉環。切換來源分色辨認兩窗對同一影像的重建。</dd></div><div><dt>Camera GO</dt><dd id="observation2">修正後可辨認門洞輪廓，仍可見兩窗的局部接縫。</dd></div><div><dt>Ours</dt><dd id="observation3">互動原色的門框與左欄差異不明顯，可用來源分色看兩側重疊。</dd></div></dl>
+</aside></div>
+<section class="observed-metric"><h2>目前範圍的量測</h2><dl id="scopeMetrics" class="scope-metrics"></dl><p>間距以觀察相機到表面的距離為基準。數值限於對應點的取樣區域。</p></section>
+<details class="advanced"><summary>進階資料與診斷</summary><section id="surface" class="trial-evidence"><h2>原始與 GT 輔助閉環對照</h2><div class="texture-grid" style="--comparisons:2"><figure><div class="evidence-frame" data-mark="doorway"><img src="../../figures/E22/closure-original.webp" alt="原始閉環的 Camera GO · 門洞重影" loading=lazy><span aria-hidden="true"></span></div><figcaption>原始閉環的 Camera GO · 門洞重影</figcaption></figure><figure><div class="evidence-frame" data-mark="doorway"><img src="../../figures/E22/closure-gt.webp" alt="GT 輔助閉環的 Camera GO · 門洞較清楚" loading=lazy><span aria-hidden="true"></span></div><figcaption>GT 輔助閉環的 Camera GO · 門洞較清楚</figcaption></figure></div><p>同一張照片的兩份跨窗重建，使用相同取景與縮放。</p></section><h2>相機姿態與閉環量測</h2><p>原始閉環影格 146 ↔ 925 與 GT 相差 1.5°、約 14.2 m。單獨替換這條閉環後，展示區影格的相對平移誤差由 0.43 m 降至 0.11 m。</p><p>互動結果沿用替換八條閉環量測後的圖解。診斷中的兩張 Camera GO 圖使用不同閉環。互動的 Camera GO 與 Ours 共用替換後的圖解。</p><p>觀測窗 W37／W38。原色重投影的實拍影格為 911。</p><p><a href="../E15/">回到日光磚牆的局部扭曲案例</a></p></details>
+</main><script type="module" src="../../assets/ui/buildings.js?v=10"></script></body></html>
