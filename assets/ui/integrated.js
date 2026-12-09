@@ -48,7 +48,7 @@ const cases=courtyard
   :[['office-desk-lc','RGB 149／1106','RGB 量測'],['office-wall-lc','RGB 191／1191','GT 點對擬合']];
 const localPhoto=courtyard?'figures/E21/within.jpg':'figures/loops/freiburg1_room/source.webp';
 const file=path=>new URL(path,root).href;
-const assetVersion=id=>id==='office-full'||id==='office-local'?'?v=6':'?v=5';
+const assetVersion=id=>id==='office-full'?'?v=7':id==='office-local'?'?v=6':'?v=5';
 const layers=['參考子窗','移動子窗'];
 const cache=new Map();
 const defaultView=courtyard?featureTab:officeWallView.view;
