@@ -48,6 +48,7 @@ const cases=courtyard
   :[['office-desk-lc','RGB 149／1106','RGB 量測'],['office-wall-lc','RGB 191／1191','GT 點對擬合']];
 const localPhoto=courtyard?'figures/E21/within.jpg':'figures/loops/freiburg1_room/source.webp';
 const file=path=>new URL(path,root).href;
+const assetVersion=id=>id==='office-full'||id==='office-local'?'?v=6':'?v=5';
 const layers=['參考子窗','移動子窗'];
 const cache=new Map();
 const defaultView=courtyard?featureTab:officeWallView.view;
@@ -88,7 +89,7 @@ function run(fn){
 }
 async function fetchAsset(id){
   if(!cache.has(id)){
-    const r=await fetch(file('data/integrated/'+id+'.json?v=5'));
+    const r=await fetch(file('data/integrated/'+id+'.json'+assetVersion(id)));
     if(!r.ok)throw new Error('點雲資料暫缺');
     cache.set(id,await r.json());
   }
@@ -151,11 +152,11 @@ async function mount(resetColor=true){
   data=await fetchAsset(key);
   const keys=Object.keys(data.scopes);
   if(!keys.includes(scope))scope=keys[0];
-  by('title').textContent=courtyard?'庭院窗列':atWall()?'辦公室窗下牆面':'辦公室隔板';
+  by('title').textContent=courtyard?'庭院窗列':tab==='whole'?'辦公室窗下牆面':'辦公室隔板';
   tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
   by('pair-row').hidden=!measure||cases.length<2;
   by('range-row').hidden=measure||keys.length<2;
-  const rangeLabels={'all':'全部子窗','1-4':'1–4','3-6':'3–6','5-8':'5–8'};
+  const rangeLabels={'all':'全部子窗','1-2':'1–2','1-4':'1–4','3-6':'3–6','5-8':'5–8','6-8':'6–8'};
   showChoices('range',keys.map(id=>[id,rangeLabels[id]||id]),scope);
   by('timeline').hidden=measure;
   by('left').textContent=measure?'Before LC':courtyard?'Camera GO · Sim(3)':'Camera GO · SL(4)';
@@ -176,14 +177,15 @@ async function mount(resetColor=true){
     ?oldColor:atWall()&&phase===officeWallView.phase?officeWallView.color:tab==='whole'&&phase===0?'window':options[0][0];
   showChoices('color',options,color);
   viewer?.dispose();
-  const resolved=d=>({...d,path:file(d.path+'?v=5')});
+  const version=assetVersion(key);
+  const resolved=d=>({...d,path:file(d.path+version)});
   viewer=await createScene(by('scene'),{...data,presentation:data.scopes[scope].view,
     distinct_windows:courtyard,
     attributes:Object.fromEntries(Object.entries(data.attributes).map(([k,d])=>[k,resolved(d)])),
     methods:data.methods.map(method=>({...method,geometry:resolved(method.geometry)})),
     saved_camera:atWall()?officeWallView.camera:null,
     camera_track:null,
-    camera_overlay:data.camera_overlay?file(data.camera_overlay):null
+    camera_overlay:data.camera_overlay?file(data.camera_overlay+version):null
   });
   await viewer.setMethod(measure?'lc':'k');
   await viewer.setMode('split');
