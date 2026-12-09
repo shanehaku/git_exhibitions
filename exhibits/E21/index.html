@@ -2,7 +2,16 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>庭院窗列｜修正閉環後的表面接續 · Camera GO × Ours</title>
 <link rel="stylesheet" href="../../assets/ui/buildings.css?v=11">
-<script type="importmap">{"imports":{"three":"../../assets/viewer/three.module.js"}}</script></head>
+<script type="importmap">{"imports":{"three":"../../assets/viewer/three.module.js"}}</script><script>
+(() => {
+  const params=new URLSearchParams(location.search);
+  if (params.get('legacy')==='1' || location.hash) return;
+  const exhibit=new URL('../geometry/', location.href);
+  exhibit.searchParams.set('scene','court');
+  if (params.get('scope')==='all') exhibit.searchParams.set('view','whole');
+  location.replace(exhibit);
+})();
+</script></head>
 <body data-manifest="../../manifests/exhibits/E21.json?v=gt49-50" data-focus-scope="within"><header><strong>閉環後的局部結構</strong><nav aria-label="展示案例"><a id="roomLink" href="../../exhibits/rgb-loops/?scene=freiburg1_room">局部接續改善</a><a id="E15" href="../../exhibits/E15/">局部形狀扭曲</a><a id="southLink" href="../../exhibits/rgb-loops/?scene=south_gable">跨窗錯位</a><a id="E21" href="../../exhibits/E21/" aria-current="page">庭院窗列</a></nav></header>
 <main>
 <div class="heading"><div><p id="meta">Oxford Spires · Keble-03</p><h1 id="title">庭院窗列｜修正閉環後的表面接續</h1></div></div>

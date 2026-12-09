@@ -1,0 +1,191 @@
+{
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "Pre-LC",
+      "geometry": {
+        "path": "data/integrated/office-local-pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 214210,
+        "stride": 12,
+        "bytes": 2570520,
+        "bounds": [
+          [
+            -0.3566679060459137,
+            -2.6559054851531982,
+            0.7295597195625305
+          ],
+          [
+            3.9613864421844482,
+            0.9816426038742065,
+            3.6940393447875977
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "raw",
+      "label": "Camera GO · SL(4)",
+      "geometry": {
+        "path": "data/integrated/office-local-raw.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 214210,
+        "stride": 12,
+        "bytes": 2570520,
+        "bounds": [
+          [
+            -0.3006941080093384,
+            -2.7279796600341797,
+            0.747074544429779
+          ],
+          [
+            3.9059255123138428,
+            0.8762166500091553,
+            3.7257158756256104
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "k",
+      "label": "Ours",
+      "geometry": {
+        "path": "data/integrated/office-local-k.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 214210,
+        "stride": 12,
+        "bytes": 2570520,
+        "bounds": [
+          [
+            -0.3068227767944336,
+            -2.708956480026245,
+            0.7255944013595581
+          ],
+          [
+            3.8797013759613037,
+            0.8768326044082642,
+            3.691307783126831
+          ]
+        ]
+      }
+    }
+  ],
+  "split_left": "raw",
+  "attributes": {
+    "uv": {
+      "path": "data/integrated/office-local-uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 214210,
+      "stride": 4,
+      "bytes": 856840
+    },
+    "frame": {
+      "path": "data/integrated/office-local-frame.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 214210,
+      "stride": 1,
+      "bytes": 214210
+    },
+    "rgb": {
+      "path": "data/integrated/office-local-rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 214210,
+      "stride": 3,
+      "bytes": 642630
+    },
+    "window": {
+      "path": "data/integrated/office-local-window.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 214210,
+      "stride": 1,
+      "bytes": 214210
+    },
+    "lambda": {
+      "path": "data/integrated/office-local-lambda.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "count": 214210,
+      "stride": 4,
+      "bytes": 856840,
+      "bounds": [
+        0.0004854032304137945,
+        0.9996628165245056
+      ]
+    }
+  },
+  "identity": {
+    "verified": true,
+    "descriptor": {
+      "path": "data/integrated/office-local-identity.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 214210,
+      "stride": 6,
+      "bytes": 1285260
+    },
+    "sha256": "ac84360842469cb03cfbb28bd16e6d0a04a7f0d4491bee5be5d97ab63513fd2a"
+  },
+  "presentation": {
+    "projection": "orthographic",
+    "target": [
+      1.7470847632851167,
+      -0.6866753386607031,
+      1.7171705129989294
+    ],
+    "eye_direction": [
+      -0.7493302567810809,
+      -0.21765176154784766,
+      -0.6254053701140713
+    ],
+    "up": [
+      0.45612566313011027,
+      -0.8543143105360897,
+      -0.24919156937457354
+    ],
+    "span": [
+      4.7805635243972135,
+      3.099067580599309
+    ],
+    "distance": 11.4150228138735
+  },
+  "scopes": {
+    "all": {
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          1.7470847632851167,
+          -0.6866753386607031,
+          1.7171705129989294
+        ],
+        "eye_direction": [
+          -0.7493302567810809,
+          -0.21765176154784766,
+          -0.6254053701140713
+        ],
+        "up": [
+          0.45612566313011027,
+          -0.8543143105360897,
+          -0.24919156937457354
+        ],
+        "span": [
+          4.7805635243972135,
+          3.099067580599309
+        ],
+        "distance": 11.4150228138735
+      },
+      "roi": "all"
+    }
+  },
+  "camera_overlay": "data/integrated/office-cameras.json",
+  "capabilities": {
+    "point_morph": true
+  },
+  "photo": null
+}

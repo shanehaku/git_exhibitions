@@ -92,15 +92,15 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   let originalView=null;
   function note(message) { if(!closed) apiNotify(message); }
   function panelCount(){return state.mode==='triple'?3:state.mode==='split'?2:1;}
+  function paneWidth(){return Math.max(1,Math.floor(width/panelCount()));}
   function projection() {
-    const fraction=1/panelCount();
-    camera.aspect=width*fraction/height;
+    camera.aspect=paneWidth()/height;
     camera.updateProjectionMatrix();
     if(originalView) {
       // Apply the saved off-axis image center, preserving the source aspect with letterbox-equivalent framing.
       const c=originalView;
       const unit=Math.max(c.unit_per_px*c.viewport[0]/width,c.unit_per_px*c.viewport[1]/height);
-      const spanX=width*fraction*unit, spanY=height*unit;
+      const spanX=paneWidth()*unit, spanY=height*unit;
       const n=camera.near/c.distance;
       camera.projectionMatrix.makePerspective((c.center[0]-spanX/2)*n,(c.center[0]+spanX/2)*n,
         (c.center[1]+spanY/2)*n,(c.center[1]-spanY/2)*n,camera.near,camera.far);
@@ -255,7 +255,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
       } else if(key==='displacement' && base) {
         const j=3*i;const delta=Math.hypot(position[j]-base[j],position[j+1]-base[j+1],position[j+2]-base[j+2]);
         const t=Math.min(4,4*delta/Math.max(baseSpan*.1,1e-12)),k=Math.min(3,Math.floor(t));c.copy(heat[k]).lerp(heat[k+1],t-k);
-      } else if(key==='frame'&&data) c.copy(frameColor(data[i]));
+      } else if((key==='frame'||(key==='window'&&m.distinct_windows))&&data) c.copy(frameColor(data[i]));
       else if(key==='survey_error' && data?.[i]<0) c.set('#35434a');
       else if(categorical.includes(key)&&data) c.copy(palette[Math.abs(data[i])%palette.length]);
       else if(data && d.stride===data.BYTES_PER_ELEMENT) {
@@ -483,7 +483,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     renderer.setScissorTest(split);cameraLayer.begin(width,height);
     if(split) {
       for(let side=0;side<current.length;side++) {
-        const left=Math.floor(width*side/current.length),w=Math.floor(width*(side+1)/current.length)-left;
+        const w=paneWidth(),left=Math.round(side*(width-w)/(current.length-1));
         current.forEach((item,index)=>{item.own.visible=index===side;});
         renderer.setViewport(left,0,w,height);renderer.setScissor(left,0,w,height);
         const eye=panelCamera(current[side]);

@@ -1,0 +1,155 @@
+{
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "Before LC",
+      "geometry": {
+        "path": "data/integrated/office-desk-lc-pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 48393,
+        "stride": 12,
+        "bytes": 580716,
+        "bounds": [
+          [
+            -2.2022206783294678,
+            -3.118659734725952,
+            -0.0801759585738182
+          ],
+          [
+            2.6337380409240723,
+            1.5879278182983398,
+            3.273475170135498
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "lc",
+      "label": "套用量測",
+      "geometry": {
+        "path": "data/integrated/office-desk-lc-lc.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 48393,
+        "stride": 12,
+        "bytes": 580716,
+        "bounds": [
+          [
+            -2.145716905593872,
+            -2.973676919937134,
+            0.03155525401234627
+          ],
+          [
+            2.6337380409240723,
+            1.4552032947540283,
+            2.975853204727173
+          ]
+        ]
+      }
+    }
+  ],
+  "split_left": "pre",
+  "attributes": {
+    "uv": {
+      "path": "data/integrated/office-desk-lc-uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 48393,
+      "stride": 4,
+      "bytes": 193572
+    },
+    "rgb": {
+      "path": "data/integrated/office-desk-lc-rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 48393,
+      "stride": 3,
+      "bytes": 145179
+    },
+    "frame": {
+      "path": "data/integrated/office-desk-lc-frame.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 48393,
+      "stride": 1,
+      "bytes": 48393
+    },
+    "layer": {
+      "path": "data/integrated/office-desk-lc-layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 48393,
+      "stride": 1,
+      "bytes": 48393
+    }
+  },
+  "identity": {
+    "verified": true,
+    "descriptor": {
+      "path": "data/integrated/office-desk-lc-identity.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 48393,
+      "stride": 6,
+      "bytes": 290358
+    },
+    "sha256": "c68927b40232e54b9cb81a122c23cce9b1f8bd3b05fb272981b46fa326d58270"
+  },
+  "presentation": {
+    "projection": "orthographic",
+    "target": [
+      -0.11648076316210862,
+      -0.5906119614769758,
+      1.6109053676831326
+    ],
+    "eye_direction": [
+      -0.7493302567810809,
+      -0.21765176154784766,
+      -0.6254053701140713
+    ],
+    "up": [
+      0.45612566313011027,
+      -0.8543143105360897,
+      -0.24919156937457354
+    ],
+    "span": [
+      4.27113440006215,
+      5.262299928317777
+    ],
+    "distance": 13.403403227916792
+  },
+  "scopes": {
+    "all": {
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          -0.11648076316210862,
+          -0.5906119614769758,
+          1.6109053676831326
+        ],
+        "eye_direction": [
+          -0.7493302567810809,
+          -0.21765176154784766,
+          -0.6254053701140713
+        ],
+        "up": [
+          0.45612566313011027,
+          -0.8543143105360897,
+          -0.24919156937457354
+        ],
+        "span": [
+          4.27113440006215,
+          5.262299928317777
+        ],
+        "distance": 13.403403227916792
+      },
+      "roi": "all"
+    }
+  },
+  "camera_overlay": null,
+  "capabilities": {
+    "point_morph": false
+  },
+  "photo": "data/integrated/office-desk-lc.jpg"
+}

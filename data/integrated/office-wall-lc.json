@@ -1,0 +1,163 @@
+{
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "Before LC",
+      "geometry": {
+        "path": "data/integrated/office-wall-lc-pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 37849,
+        "stride": 12,
+        "bytes": 454188,
+        "bounds": [
+          [
+            -2.200491189956665,
+            -3.1160428524017334,
+            -0.891340434551239
+          ],
+          [
+            1.7871716022491455,
+            2.2996530532836914,
+            3.3506925106048584
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "lc",
+      "label": "套用量測",
+      "geometry": {
+        "path": "data/integrated/office-wall-lc-lc.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 37849,
+        "stride": 12,
+        "bytes": 454188,
+        "bounds": [
+          [
+            -2.151315450668335,
+            -3.1095190048217773,
+            -0.891340434551239
+          ],
+          [
+            2.058905839920044,
+            2.2996530532836914,
+            3.3506925106048584
+          ]
+        ]
+      }
+    }
+  ],
+  "split_left": "pre",
+  "attributes": {
+    "rgb": {
+      "path": "data/integrated/office-wall-lc-rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 37849,
+      "stride": 3,
+      "bytes": 113547
+    },
+    "uv": {
+      "path": "data/integrated/office-wall-lc-uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 37849,
+      "stride": 4,
+      "bytes": 151396
+    },
+    "frame": {
+      "path": "data/integrated/office-wall-lc-frame.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 37849,
+      "stride": 1,
+      "bytes": 37849
+    },
+    "window": {
+      "path": "data/integrated/office-wall-lc-window.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 37849,
+      "stride": 1,
+      "bytes": 37849
+    },
+    "layer": {
+      "path": "data/integrated/office-wall-lc-layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 37849,
+      "stride": 1,
+      "bytes": 37849
+    }
+  },
+  "identity": {
+    "verified": true,
+    "descriptor": {
+      "path": "data/integrated/office-wall-lc-identity.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 37849,
+      "stride": 6,
+      "bytes": 227094
+    },
+    "sha256": "5085de2e39b5dcd9875b5aec6fe1fe137fe55e0a08e0466ec439586bba9287dc"
+  },
+  "presentation": {
+    "projection": "orthographic",
+    "target": [
+      -0.05783866531846961,
+      -0.38792660118196626,
+      0.7956128194841215
+    ],
+    "eye_direction": [
+      -0.7493302567810809,
+      -0.21765176154784766,
+      -0.6254053701140713
+    ],
+    "up": [
+      0.45612566313011027,
+      -0.8543143105360897,
+      -0.24919156937457354
+    ],
+    "span": [
+      5.932284156016882,
+      5.380054599139169
+    ],
+    "distance": 13.009395078984392
+  },
+  "scopes": {
+    "all": {
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          -0.05783866531846961,
+          -0.38792660118196626,
+          0.7956128194841215
+        ],
+        "eye_direction": [
+          -0.7493302567810809,
+          -0.21765176154784766,
+          -0.6254053701140713
+        ],
+        "up": [
+          0.45612566313011027,
+          -0.8543143105360897,
+          -0.24919156937457354
+        ],
+        "span": [
+          5.932284156016882,
+          5.380054599139169
+        ],
+        "distance": 13.009395078984392
+      },
+      "roi": "all"
+    }
+  },
+  "camera_overlay": null,
+  "capabilities": {
+    "point_morph": false
+  },
+  "photo": "data/integrated/office-wall-lc.jpg"
+}

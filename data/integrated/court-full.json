@@ -1,0 +1,191 @@
+{
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "Pre-LC",
+      "geometry": {
+        "path": "data/integrated/court-full-pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 460285,
+        "stride": 12,
+        "bytes": 5523420,
+        "bounds": [
+          [
+            -3.664594888687134,
+            -1.9553885459899902,
+            -6.091929912567139
+          ],
+          [
+            3.7713589668273926,
+            2.9803621768951416,
+            1.6865202188491821
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "raw",
+      "label": "Camera GO · Sim(3)",
+      "geometry": {
+        "path": "data/integrated/court-full-raw.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 460285,
+        "stride": 12,
+        "bytes": 5523420,
+        "bounds": [
+          [
+            -6.701848983764648,
+            -2.5901803970336914,
+            -8.446276664733887
+          ],
+          [
+            3.8295414447784424,
+            4.054720878601074,
+            3.329721212387085
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "k",
+      "label": "Ours",
+      "geometry": {
+        "path": "data/integrated/court-full-k.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 460285,
+        "stride": 12,
+        "bytes": 5523420,
+        "bounds": [
+          [
+            -6.711167335510254,
+            -2.584092378616333,
+            -8.446185111999512
+          ],
+          [
+            3.8680527210235596,
+            4.045460224151611,
+            3.3177363872528076
+          ]
+        ]
+      }
+    }
+  ],
+  "split_left": "raw",
+  "attributes": {
+    "rgb": {
+      "path": "data/integrated/court-full-rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 460285,
+      "stride": 3,
+      "bytes": 1380855
+    },
+    "uv": {
+      "path": "data/integrated/court-full-uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 460285,
+      "stride": 4,
+      "bytes": 1841140
+    },
+    "frame": {
+      "path": "data/integrated/court-full-frame.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 460285,
+      "stride": 2,
+      "bytes": 920570
+    },
+    "window": {
+      "path": "data/integrated/court-full-window.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 460285,
+      "stride": 1,
+      "bytes": 460285
+    },
+    "lambda": {
+      "path": "data/integrated/court-full-lambda.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "count": 460285,
+      "stride": 4,
+      "bytes": 1841140,
+      "bounds": [
+        4.000817716587335e-05,
+        0.9999098777770996
+      ]
+    }
+  },
+  "identity": {
+    "verified": true,
+    "descriptor": {
+      "path": "data/integrated/court-full-identity.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 460285,
+      "stride": 6,
+      "bytes": 2761710
+    },
+    "sha256": "7a3e365c438d03acd0e2f0556d5d59b11050c999cf228d4c4e81fec25c9f18b6"
+  },
+  "presentation": {
+    "projection": "orthographic",
+    "target": [
+      -1.0794717229963702,
+      0.19577203755525435,
+      -2.877359493768352
+    ],
+    "eye_direction": [
+      0.5956433266951687,
+      -0.2861102284525545,
+      0.7505664291309196
+    ],
+    "up": [
+      0.044975476121097396,
+      -0.9210677977524273,
+      -0.38679622347067244
+    ],
+    "span": [
+      11.869906924436103,
+      3.809547629298368
+    ],
+    "distance": 27.95944501978552
+  },
+  "scopes": {
+    "all": {
+      "roi": "all",
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          -1.0794717229963702,
+          0.19577203755525435,
+          -2.877359493768352
+        ],
+        "eye_direction": [
+          0.5956433266951687,
+          -0.2861102284525545,
+          0.7505664291309196
+        ],
+        "up": [
+          0.044975476121097396,
+          -0.9210677977524273,
+          -0.38679622347067244
+        ],
+        "span": [
+          11.869906924436103,
+          3.809547629298368
+        ],
+        "distance": 27.95944501978552
+      }
+    }
+  },
+  "camera_overlay": null,
+  "capabilities": {
+    "point_morph": true
+  },
+  "photo": null
+}

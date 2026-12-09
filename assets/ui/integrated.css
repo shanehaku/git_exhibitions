@@ -1,0 +1,37 @@
+[hidden]{display:none!important}
+header strong a,footer a{color:inherit}
+header strong a{text-decoration:none}
+.integrated-tools{padding:5px 10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-size:.88rem}
+.integrated-tools button[aria-pressed=true]{background:#29465b;color:white}
+.choice-row,.switches{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.switches{border:1px solid #b9c6bf;border-radius:7px;gap:2px;padding:2px;max-width:100%}
+.switches label{position:relative;cursor:pointer}
+.switches input{position:absolute;opacity:0;width:1px;height:1px}
+.switches label span,.switches a{display:block;border-radius:4px;padding:5px 8px;color:inherit;font-size:.88rem}
+.switches :is(input:checked + span,a[aria-current]){background:#24463e;color:white}
+.switches input:focus-visible + span{outline:2px solid #e78b45;outline-offset:1px}
+.panel .switches{border-color:#506672}
+.panel .switches input:checked + span{background:#c9dfab;color:#1c301f}
+.dataset-switch{width:max-content}
+@media(max-width:650px){.heading{display:block}.dataset-switch{margin-top:9px}}
+.workbench:has(aside[hidden]){grid-template-columns:1fr}
+.integrated-size{position:absolute;right:8px;top:8px;z-index:1;display:flex;align-items:center;gap:6px;padding:5px 7px;background:#1e3144f5;color:white;border-radius:5px;font-size:.78rem}
+.integrated-size input{width:88px}
+.integrated-label{display:inline-flex;gap:4px;align-items:center}
+.integrated-label i{width:.7rem;height:.7rem;border-radius:50%}
+.integrated-bar{display:inline-block;width:7rem;height:.5rem;border-radius:5px}
+#legend:empty{display:none}
+footer{margin:10px 0;font-size:.82rem}
+@media(max-width:650px){.integrated-size input{width:57px}.integrated-size{top:5px;right:5px}}
+
+#texture-sampled{color:#bccdd0}
+#texture-link{color:inherit;font-size:.85rem}
+.texture-reference{margin:20px 0;scroll-margin-top:12px}
+.texture-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.texture-panels figcaption{font-weight:600}
+.texture-image{position:relative}
+.texture-image img{height:auto}
+.texture-image::before,.texture-image::after{content:"";position:absolute;z-index:1;border:2px solid #ff3838;box-shadow:0 0 0 1px #49141499;pointer-events:none}
+.texture-image::before{left:48.72%;top:12.09%;width:28.21%;height:19.23%}
+.texture-image::after{left:55.90%;top:53.30%;width:30.77%;height:20.88%}
+@media(max-width:540px){.texture-panels{grid-template-columns:1fr}}

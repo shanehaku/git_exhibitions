@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>閉環後的局部結構</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/ui/buildings.css?v=14">
+<link rel="stylesheet" href="../../assets/ui/integrated.css?v=6">
+<script type="importmap">{"imports":{"three":"../../assets/viewer/three.module.js"}}</script>
+<script type="module" src="../../assets/ui/integrated.js?v=9"></script>
+</head><body>
+<header><strong><a href="../../">閉環後的局部結構</a></strong></header>
+<main>
+<div class="heading">
+<div><p id="meta"></p><h1 id="title">閉環點雲對照</h1></div>
+<nav class="switches dataset-switch" aria-label="資料集">
+<a id="office-link" href="?scene=office">辦公室</a><a id="court-link" href="?scene=court">庭院</a>
+</nav>
+</div>
+<div class="workbench"><section class="panel" aria-label="點雲展示">
+<div id="tabs" class="integrated-tools" role="group" aria-label="展示項目">
+<button type="button" data-tab="local">單一子窗</button>
+<button type="button" data-tab="measurement">LC 量測</button>
+<button type="button" data-tab="whole">整圖</button>
+</div>
+<div class="integrated-tools">
+<div class="choice-row" id="range-row" hidden><span id="range-label">範圍</span><div class="switches" id="range" role="group" aria-labelledby="range-label"></div></div>
+<div class="choice-row" id="pair-row" hidden><span id="pair-label">影像對</span><div class="switches" id="pair" role="group" aria-labelledby="pair-label"></div></div>
+<div class="choice-row"><span id="color-label">顏色</span><div class="switches" id="color" role="group" aria-labelledby="color-label"></div></div>
+<small id="texture-sampled" hidden>互動點雲 · 已下採樣</small>
+</div>
+<div class="labels"><span id="left"></span><span id="right"></span></div>
+<div id="stage"><div id="scene"></div><span id="message" role="status">載入點雲…</span>
+<div class="integrated-size"><label for="point-size">點徑</label><input id="point-size" type="range" min="1" max="7" step=".1" value="2.2"><output id="point-value">2.2</output></div></div>
+<div class="timeline" id="timeline" role="group" aria-label="Pre-LC 到 LC 的位移插值">
+<button type="button" data-at="0">Before LC</button>
+<input type="range" id="phase" min="0" max="100" step="1" value="100" aria-label="端點間位移進度">
+<button type="button" data-at="100">After LC</button><output id="phase-value" for="phase">100%</output>
+</div>
+<div id="legend" aria-live="polite"></div>
+</section>
+<aside class="case-observation" id="evidence" hidden>
+<figure><img id="photo" alt="原始影像"><figcaption id="photo-caption"></figcaption></figure>
+<a id="texture-link" href="#texture-reference" hidden>查看高密度紋理對照 ↓</a>
+</aside></div>
+<section id="texture-reference" class="texture-reference" aria-labelledby="texture-title" hidden>
+<h2 id="texture-title">W17 · RGB 431 固定視角重投影（有效點未下採樣）</h2>
+<div class="texture-panels">
+<figure><figcaption>Before LC</figcaption><div class="texture-image"><img id="texture-pre" loading="lazy" width="585" height="364" src="../../data/integrated/court-texture-w17-pre.png" alt="閉環前的窗框與磚帶"></div></figure>
+<figure><figcaption>Camera GO</figcaption><div class="texture-image"><img id="texture-camera" loading="lazy" width="585" height="364" src="../../data/integrated/court-texture-w17-camera.png" alt="Camera GO 的窗框與磚帶"></div></figure>
+<figure><figcaption>Ours</figcaption><div class="texture-image"><img id="texture-ours" loading="lazy" width="585" height="364" src="../../data/integrated/court-texture-w17-ours.png" alt="Ours 的窗框與磚帶"></div></figure>
+</div>
+</section>
+<footer>GO 含 GT 輔助閉環 · <a id="archive">歷史展示</a></footer>
+</main></body></html>

@@ -1,0 +1,163 @@
+{
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "Pre-LC",
+      "geometry": {
+        "path": "data/integrated/court-50-lc-pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 171201,
+        "stride": 12,
+        "bytes": 2054412,
+        "bounds": [
+          [
+            -2.434248685836792,
+            -1.977197289466858,
+            -6.285494327545166
+          ],
+          [
+            3.928011894226074,
+            3.0712499618530273,
+            1.7042208909988403
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "lc",
+      "label": "套用 LC 量測",
+      "geometry": {
+        "path": "data/integrated/court-50-lc-lc.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 171201,
+        "stride": 12,
+        "bytes": 2054412,
+        "bounds": [
+          [
+            -3.5631868839263916,
+            -2.614037036895752,
+            -6.285494327545166
+          ],
+          [
+            3.928011894226074,
+            3.0712499618530273,
+            3.3002896308898926
+          ]
+        ]
+      }
+    }
+  ],
+  "split_left": "pre",
+  "attributes": {
+    "rgb": {
+      "path": "data/integrated/court-50-lc-rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 171201,
+      "stride": 3,
+      "bytes": 513603
+    },
+    "uv": {
+      "path": "data/integrated/court-50-lc-uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 171201,
+      "stride": 4,
+      "bytes": 684804
+    },
+    "frame": {
+      "path": "data/integrated/court-50-lc-frame.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 171201,
+      "stride": 2,
+      "bytes": 342402
+    },
+    "window": {
+      "path": "data/integrated/court-50-lc-window.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 171201,
+      "stride": 1,
+      "bytes": 171201
+    },
+    "layer": {
+      "path": "data/integrated/court-50-lc-layer.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 171201,
+      "stride": 1,
+      "bytes": 171201
+    }
+  },
+  "identity": {
+    "verified": true,
+    "descriptor": {
+      "path": "data/integrated/court-50-lc-identity.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 171201,
+      "stride": 6,
+      "bytes": 1027206
+    },
+    "sha256": "9af3bc5595e7c58b6cbc02476833fa1922ea075eff84a83b19fc7d26abe07c71"
+  },
+  "presentation": {
+    "projection": "orthographic",
+    "target": [
+      -0.5403301331858028,
+      0.03905117718368316,
+      -1.586473009417702
+    ],
+    "eye_direction": [
+      0.5956433266951687,
+      -0.2861102284525545,
+      0.7505664291309196
+    ],
+    "up": [
+      0.044975476121097396,
+      -0.9210677977524273,
+      -0.38679622347067244
+    ],
+    "span": [
+      10.686106506342407,
+      3.307638792099503
+    ],
+    "distance": 20.8916717375443
+  },
+  "scopes": {
+    "all": {
+      "roi": "all",
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          -0.5403301331858028,
+          0.03905117718368316,
+          -1.586473009417702
+        ],
+        "eye_direction": [
+          0.5956433266951687,
+          -0.2861102284525545,
+          0.7505664291309196
+        ],
+        "up": [
+          0.044975476121097396,
+          -0.9210677977524273,
+          -0.38679622347067244
+        ],
+        "span": [
+          10.686106506342407,
+          3.307638792099503
+        ],
+        "distance": 20.8916717375443
+      }
+    }
+  },
+  "camera_overlay": null,
+  "capabilities": {
+    "point_morph": false
+  },
+  "photo": "data/integrated/court-50-lc.jpg"
+}

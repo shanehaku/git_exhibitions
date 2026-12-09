@@ -1,0 +1,293 @@
+{
+  "methods": [
+    {
+      "method_id": "pre",
+      "label": "Pre-LC",
+      "geometry": {
+        "path": "data/integrated/office-full-pre.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 155080,
+        "stride": 12,
+        "bytes": 1860960,
+        "bounds": [
+          [
+            -3.0288491249084473,
+            -4.048788547515869,
+            -4.4317169189453125
+          ],
+          [
+            4.858570098876953,
+            3.562084913253784,
+            4.44957971572876
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "raw",
+      "label": "Camera GO · SL(4)",
+      "geometry": {
+        "path": "data/integrated/office-full-raw.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 155080,
+        "stride": 12,
+        "bytes": 1860960,
+        "bounds": [
+          [
+            -2.1604533195495605,
+            -3.1834371089935303,
+            -3.816041946411133
+          ],
+          [
+            4.674999713897705,
+            3.024881601333618,
+            3.624262571334839
+          ]
+        ]
+      }
+    },
+    {
+      "method_id": "k",
+      "label": "Ours",
+      "geometry": {
+        "path": "data/integrated/office-full-k.bin",
+        "dtype": "float32",
+        "endianness": "little",
+        "count": 155080,
+        "stride": 12,
+        "bytes": 1860960,
+        "bounds": [
+          [
+            -2.2045910358428955,
+            -2.981969118118286,
+            -3.904428243637085
+          ],
+          [
+            4.571393966674805,
+            3.0957844257354736,
+            3.586594581604004
+          ]
+        ]
+      }
+    }
+  ],
+  "split_left": "raw",
+  "attributes": {
+    "rgb": {
+      "path": "data/integrated/office-full-rgb.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 3,
+      "bytes": 465240
+    },
+    "uv": {
+      "path": "data/integrated/office-full-uv.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 4,
+      "bytes": 620320
+    },
+    "frame": {
+      "path": "data/integrated/office-full-frame.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 1,
+      "bytes": 155080
+    },
+    "window": {
+      "path": "data/integrated/office-full-window.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 1,
+      "bytes": 155080
+    },
+    "lambda": {
+      "path": "data/integrated/office-full-lambda.bin",
+      "dtype": "float32",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 4,
+      "bytes": 620320,
+      "bounds": [
+        9.598865290172398e-05,
+        0.9997702836990356
+      ]
+    },
+    "w1-4": {
+      "path": "data/integrated/office-full-w1-4.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 1,
+      "bytes": 155080
+    },
+    "w3-6": {
+      "path": "data/integrated/office-full-w3-6.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 1,
+      "bytes": 155080
+    },
+    "w5-8": {
+      "path": "data/integrated/office-full-w5-8.bin",
+      "dtype": "uint8",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 1,
+      "bytes": 155080
+    }
+  },
+  "identity": {
+    "verified": true,
+    "descriptor": {
+      "path": "data/integrated/office-full-identity.bin",
+      "dtype": "uint16",
+      "endianness": "little",
+      "count": 155080,
+      "stride": 6,
+      "bytes": 930480
+    },
+    "sha256": "7a71ab8cb7aa2df8d23576db644ceb084c3d022cf5349aab3b07402f70162c30"
+  },
+  "presentation": {
+    "projection": "orthographic",
+    "target": [
+      1.2638302348209531,
+      0.24749520479994172,
+      -0.1432690053585886
+    ],
+    "eye_direction": [
+      -0.7493302567810809,
+      -0.21765176154784766,
+      -0.6254053701140713
+    ],
+    "up": [
+      0.45612566313011027,
+      -0.8543143105360897,
+      -0.24919156937457354
+    ],
+    "span": [
+      11.362177058607896,
+      7.838567640107544
+    ],
+    "distance": 25.12444469236872
+  },
+  "scopes": {
+    "all": {
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          1.2638302348209531,
+          0.24749520479994172,
+          -0.1432690053585886
+        ],
+        "eye_direction": [
+          -0.7493302567810809,
+          -0.21765176154784766,
+          -0.6254053701140713
+        ],
+        "up": [
+          0.45612566313011027,
+          -0.8543143105360897,
+          -0.24919156937457354
+        ],
+        "span": [
+          11.362177058607896,
+          7.838567640107544
+        ],
+        "distance": 25.12444469236872
+      },
+      "roi": "all"
+    },
+    "1-4": {
+      "roi": "w1-4",
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          1.3379613282519573,
+          -0.26956006769528484,
+          0.21476724910688144
+        ],
+        "eye_direction": [
+          -0.7493302567810809,
+          -0.21765176154784766,
+          -0.6254053701140713
+        ],
+        "up": [
+          0.45612566313011027,
+          -0.8543143105360897,
+          -0.24919156937457354
+        ],
+        "span": [
+          7.298346925504234,
+          7.0697621609409795
+        ],
+        "distance": 16.551869378997658
+      }
+    },
+    "3-6": {
+      "roi": "w3-6",
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          1.4087268660258043,
+          0.389957387061944,
+          -0.36645636744545523
+        ],
+        "eye_direction": [
+          -0.7493302567810809,
+          -0.21765176154784766,
+          -0.6254053701140713
+        ],
+        "up": [
+          0.45612566313011027,
+          -0.8543143105360897,
+          -0.24919156937457354
+        ],
+        "span": [
+          10.698691968141578,
+          7.871908793513583
+        ],
+        "distance": 23.615280141162813
+      }
+    },
+    "5-8": {
+      "roi": "w5-8",
+      "view": {
+        "projection": "orthographic",
+        "target": [
+          0.7790458854694626,
+          0.561078969878133,
+          -0.2578354904310743
+        ],
+        "eye_direction": [
+          -0.7493302567810809,
+          -0.21765176154784766,
+          -0.6254053701140713
+        ],
+        "up": [
+          0.45612566313011027,
+          -0.8543143105360897,
+          -0.24919156937457354
+        ],
+        "span": [
+          11.194266693642671,
+          6.654831176964685
+        ],
+        "distance": 25.12444469236872
+      }
+    }
+  },
+  "camera_overlay": "data/integrated/office-cameras.json",
+  "capabilities": {
+    "point_morph": true
+  },
+  "photo": null
+}
