@@ -1,4 +1,4 @@
-import {createScene} from '../viewer/scene.js?v=integrated-2';
+import {createScene} from '../viewer/scene.js?v=integrated-3';
 import {activationHex,sourceColors} from '../viewer/activation.js?v=14';
 
 const by=id=>document.getElementById(id);
@@ -12,6 +12,35 @@ if(courtyard){
   featureButton.dataset.tab=featureTab;
   featureButton.textContent='紋理錯誤';
 }
+const officeWallView={
+  "view": "whole",
+  "scope": "all",
+  "phase": 100,
+  "color": "rgb",
+  "pointSize": 2.2,
+  "camera": {
+    "position": [
+      0.9445404604356089,
+      -8.11954103492064,
+      -2.1699106637105867
+    ],
+    "up": [
+      0.5918517091908274,
+      -0.4025203537971661,
+      0.6983472768665328
+    ],
+    "target": [
+      0.7913592682752358,
+      -0.7854127338548489,
+      2.187228785000043
+    ],
+    "fov": 17.732775244746495,
+    "zoom": 1,
+    "near": 0.0002512444469236872,
+    "far": 25124.44469236872,
+    "aspect": 1.8140589569160999
+  }
+};
 const tabs=[...document.querySelectorAll('[data-tab]')];
 const archive=courtyard?'exhibits/E21/?legacy=1':'exhibits/rgb-loops/?scene=freiburg1_room&legacy=1';
 const cases=courtyard
@@ -21,12 +50,15 @@ const localPhoto=courtyard?'figures/E21/within.jpg':'figures/loops/freiburg1_roo
 const file=path=>new URL(path,root).href;
 const layers=['參考子窗','移動子窗'];
 const cache=new Map();
-let tab=tabs.some(b=>b.dataset.tab===params.get('view'))?params.get('view'):featureTab;
-let scope=params.get('scope')||'';
-let phase=tab==='whole'?0:100;
+const defaultView=courtyard?featureTab:officeWallView.view;
+let tab=tabs.some(b=>b.dataset.tab===params.get('view'))?params.get('view'):defaultView;
+const defaultScope=()=>!courtyard&&tab===officeWallView.view?officeWallView.scope:'';
+let scope=params.get('scope')||defaultScope();
+const atWall=()=>!courtyard&&tab===officeWallView.view&&scope===officeWallView.scope;
+const defaultPhase=()=>atWall()?officeWallView.phase:tab==='whole'?0:100;
+let phase=defaultPhase();
 let viewer,data,work=Promise.resolve();
 by('meta').textContent=courtyard?'Oxford Spires · Keble-03':'TUM RGB-D · Freiburg 1 Room';
-by('title').textContent=courtyard?'庭院窗列':'辦公室隔板';
 by(scene+'-link').setAttribute('aria-current','page');
 by('archive').href=file(archive);
 const selected=id=>by(id).querySelector('input:checked')?.value;
@@ -119,6 +151,7 @@ async function mount(resetColor=true){
   data=await fetchAsset(key);
   const keys=Object.keys(data.scopes);
   if(!keys.includes(scope))scope=keys[0];
+  by('title').textContent=courtyard?'庭院窗列':atWall()?'辦公室窗下牆面':'辦公室隔板';
   tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
   by('pair-row').hidden=!measure||cases.length<2;
   by('range-row').hidden=measure||keys.length<2;
@@ -140,7 +173,7 @@ async function mount(resetColor=true){
   const options=measure?[['layer','雙色觀測'],['rgb','原色']]:[['rgb','原色'],['lambda','影格分色／Activation λ']];
   if(tab==='whole')options.push(['window','Pre-LC 子窗分色']);
   const color=!resetColor&&options.some(([id])=>id===oldColor)
-    ?oldColor:tab==='whole'&&phase===0?'window':options[0][0];
+    ?oldColor:atWall()&&phase===officeWallView.phase?officeWallView.color:tab==='whole'&&phase===0?'window':options[0][0];
   showChoices('color',options,color);
   viewer?.dispose();
   const resolved=d=>({...d,path:file(d.path+'?v=5')});
@@ -148,12 +181,17 @@ async function mount(resetColor=true){
     distinct_windows:courtyard,
     attributes:Object.fromEntries(Object.entries(data.attributes).map(([k,d])=>[k,resolved(d)])),
     methods:data.methods.map(method=>({...method,geometry:resolved(method.geometry)})),
+    saved_camera:atWall()?officeWallView.camera:null,
     camera_track:null,
     camera_overlay:data.camera_overlay?file(data.camera_overlay):null
   });
   await viewer.setMethod(measure?'lc':'k');
   await viewer.setMode('split');
   await viewer.setPreset('presentation');
+  if(atWall()&&resetColor){
+    by('point-size').value=officeWallView.pointSize;
+    by('point-value').value=officeWallView.pointSize.toFixed(1);
+  }
   viewer.setPointSize(by('point-size').value);
   await style();
   if(!measure)showPhase();
@@ -164,7 +202,7 @@ async function mount(resetColor=true){
   if(texture&&location.hash==='#texture-reference')by('texture-reference').scrollIntoView();
 }
 tabs.forEach(b=>b.onclick=()=>run(async()=>{
-  tab=b.dataset.tab;scope='';phase=tab==='whole'?0:100;await mount();
+  tab=b.dataset.tab;scope=defaultScope();phase=defaultPhase();await mount();
 }));
 by('range').onchange=()=>run(async()=>{
   scope=selected('range');await mount(false);

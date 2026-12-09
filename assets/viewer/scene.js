@@ -143,7 +143,9 @@ export async function createScene(container,m,apiNotify=()=>{}) {
       const c=m.saved_camera;
       originalView=null;
       controls.target.fromArray(c.target);camera.position.fromArray(c.position);camera.up.fromArray(c.up);
-      camera.fov=c.fov;camera.zoom=c.zoom;camera.near=c.near;camera.far=c.far;
+      const fitWidth=Math.max(1,(c.aspect??0)/(paneWidth()/height));
+      camera.fov=fitWidth>1?THREE.MathUtils.radToDeg(2*Math.atan(fitWidth*Math.tan(THREE.MathUtils.degToRad(c.fov/2)))):c.fov;
+      camera.zoom=c.zoom;camera.near=c.near;camera.far=c.far;
       projection();controls.update();camera.updateMatrixWorld();return;
     }
     const v=state.roi==='within_mask'?m.within_view:state.roi==='hotspot'||state.roi==='trial_crop'||(m.local_focus&&['layer_mask','seam_mask'].includes(state.roi))||focusTexture ? m.hot_view : state.roi==='seam_mask' ? m.seam_view : m.presentation;
