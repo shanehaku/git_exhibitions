@@ -1,4 +1,4 @@
-import {createScene} from '../viewer/scene.js?v=integrated-3';
+import {createScene} from '../viewer/scene.js?v=integrated-4';
 import {activationHex,sourceColors} from '../viewer/activation.js?v=14';
 
 const by=id=>document.getElementById(id);
@@ -48,7 +48,7 @@ const cases=courtyard
   :[['office-desk-lc','RGB 149／1106','RGB 量測'],['office-wall-lc','RGB 191／1191','GT 點對擬合']];
 const localPhoto=courtyard?'figures/E21/within.jpg':'figures/loops/freiburg1_room/source.webp';
 const file=path=>new URL(path,root).href;
-const assetVersion=id=>id==='office-full'?'?v=7':id==='office-local'?'?v=6':'?v=5';
+const assetVersion=id=>id==='court-local'||id==='office-full'?'?v=7':id==='office-local'?'?v=6':'?v=5';
 const layers=['參考子窗','移動子窗'];
 const cache=new Map();
 const defaultView=courtyard?featureTab:officeWallView.view;
@@ -179,7 +179,9 @@ async function mount(resetColor=true){
   viewer?.dispose();
   const version=assetVersion(key);
   const resolved=d=>({...d,path:file(d.path+version)});
+  const dense=texture&&Boolean(data.interactive_preview_points);
   viewer=await createScene(by('scene'),{...data,presentation:data.scopes[scope].view,
+    initial_split_color:dense?color:null,
     distinct_windows:courtyard,
     attributes:Object.fromEntries(Object.entries(data.attributes).map(([k,d])=>[k,resolved(d)])),
     methods:data.methods.map(method=>({...method,geometry:resolved(method.geometry)})),
@@ -187,15 +189,18 @@ async function mount(resetColor=true){
     camera_track:null,
     camera_overlay:data.camera_overlay?file(data.camera_overlay+version):null
   });
-  await viewer.setMethod(measure?'lc':'k');
-  await viewer.setMode('split');
+  if(!dense){
+    await viewer.setMethod(measure?'lc':'k');
+    await viewer.setMode('split');
+  }
   await viewer.setPreset('presentation');
   if(atWall()&&resetColor){
     by('point-size').value=officeWallView.pointSize;
     by('point-value').value=officeWallView.pointSize.toFixed(1);
   }
   viewer.setPointSize(by('point-size').value);
-  await style();
+  if(dense)drawLegend();
+  else await style();
   if(!measure)showPhase();
   window.exhibitViewer=viewer;
   by('message').textContent='';

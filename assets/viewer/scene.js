@@ -78,8 +78,13 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   const scene=new THREE.Scene();
   const first=m.methods[0];
   const allBox=fitBox(first.geometry);
+  const count=m.interactive_preview_points;
+  const previewPoints=Number.isSafeInteger(count)&&count>0&&count<first.geometry.count?count:0;
+  let redraw=true,previewUntil=0,wasPreview=false;
+  function easeMotion(){if(previewPoints){previewUntil=performance.now()+140;redraw=true;}}
   const baseSpan=Math.max(...allBox.getSize(new THREE.Vector3()).toArray());
-  const state={id:first.method_id,mode:'single',color:'rgb',alpha:1,crossfade:.5,size:2,
+  const state={id:m.initial_split_color?m.methods.at(-1).method_id:first.method_id,
+    mode:m.initial_split_color?'split':'single',color:m.initial_split_color||'rgb',alpha:1,crossfade:.5,size:2,
     arrows:false,gt:false,diagnostic:false,wire:false,slab:0,source:'all',sourceKey:null,roi:'all',pairs:[0,0],rows:[],overlays:new Set()};
   const life=new AbortController();
   const listener={signal:life.signal};
@@ -94,6 +99,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   function panelCount(){return state.mode==='triple'?3:state.mode==='split'?2:1;}
   function paneWidth(){return Math.max(1,Math.floor(width/panelCount()));}
   function projection() {
+    redraw=true;
     camera.aspect=paneWidth()/height;
     camera.updateProjectionMatrix();
     if(originalView) {
@@ -173,6 +179,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   let pan=null, click=null;
   canvas.addEventListener('contextmenu',e=>e.preventDefault(),listener);
   canvas.addEventListener('pointerdown',e=>{
+    easeMotion();
     controls.handleResize();
     if(panelCount()>1) {
       controls.screen.width/=panelCount();
@@ -184,6 +191,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     pan={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
   },{...listener,capture:true});
   canvas.addEventListener('pointermove',e=>{
+    if(e.buttons)easeMotion();
     if(!pan||pan.id!==e.pointerId) return;
     e.preventDefault();e.stopImmediatePropagation();
     const dx=e.clientX-pan.x,dy=e.clientY-pan.y;pan.x=e.clientX;pan.y=e.clientY;
@@ -207,6 +215,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   for(const type of ['pointerup','pointercancel']) canvas.addEventListener(type,finishPointer,{...listener,capture:true});
   canvas.addEventListener('wheel',e=>{
     e.preventDefault();
+    easeMotion();
     const scale=e.deltaMode===1?.03:e.deltaMode===2?.6:.0015;
     const eye=camera.position.clone().sub(controls.target);
     camera.position.copy(controls.target).add(eye.setLength(THREE.MathUtils.clamp(eye.length()*Math.exp(e.deltaY*scale),controls.minDistance,controls.maxDistance)));
@@ -223,7 +232,9 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     if(cache.has(d.path)) return cache.get(d.path);
     const r=await fetch(address,{signal});
     if(!r.ok || (r.headers.get('content-type')||'').includes('text/html')) throw new Error(d.path+' · HTTP '+r.status);
-    const buffer=await r.arrayBuffer();
+    const buffer=d.codec==='gzip'
+      ?await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+      :await r.arrayBuffer();
     if(buffer.byteLength!==d.bytes) throw new Error(d.path+' · 檔案長度 '+buffer.byteLength+' / '+d.bytes);
     const a=new Type(buffer);
     if((Type===Float32Array||Type===Float64Array)&&!allowMissing&&!a.every(Number.isFinite)) throw new Error(d.path+' · 非有限值');
@@ -305,7 +316,8 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     const key=selectedColor;
     const colored=colors(key,tintKey?data.rgb:data[valueKey],xyz,base,method.method_id,attrs[valueKey],key==='strain'?data.hotspot:data[tintKey]);
     points.geometry.setAttribute('color',new THREE.BufferAttribute(colored,3));
-    points.geometry.computeBoundingSphere();
+    if(previewPoints) points.frustumCulled=false;
+    else points.geometry.computeBoundingSphere();
     if(key==='support'){
       const supports=await cameraLayer.supports();
       supports.forEach((p,i)=>{
@@ -384,6 +396,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     }
   }
   function applyAlpha() {
+    redraw=true;
     for(const model of current) {
       if(model.work && model.base) {
         const value=state.alpha,out=model.pos.array;
@@ -391,7 +404,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
         else if(value===0) out.set(model.base);
         else for(let i=0;i<out.length;i++) out[i]=model.base[i]+(model.xyz[i]-model.base[i])*value;
         model.pos.needsUpdate=true;
-        model.points.geometry.computeBoundingSphere();
+        if(!previewPoints)model.points.geometry.computeBoundingSphere();
       }
       if(state.mode==='overlay') model.points.material.opacity=model===current[0]&&current.length>1 ? 1-state.crossfade : state.crossfade;
     }
@@ -409,6 +422,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     }
   }
   function applyClip() {
+    redraw=true;
     clipPlanes=[];
     if(state.slab>0) {
       const half=Math.max(baseSpan*state.slab*.5,1e-8),z=controls.target.z;
@@ -481,6 +495,13 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   function render(now) {
     if(closed) return;
     controls.update();
+    if(previewPoints) {
+      // The dense payload starts with the published preview. Draw all points once the view settles.
+      const preview=now<previewUntil;
+      if(!redraw&&preview===wasPreview){raf=requestAnimationFrame(render);return;}
+      redraw=false;wasPreview=preview;
+      for(const model of current)model.points.geometry.setDrawRange(0,preview?previewPoints:Infinity);
+    }
     const split=panelCount()>1&&current.length===panelCount();
     renderer.setScissorTest(split);cameraLayer.begin(width,height);
     if(split) {
@@ -634,7 +655,7 @@ export async function createScene(container,m,apiNotify=()=>{}) {
   }
   function stats() {
     return {fps,pointSize:state.size,visiblePoints,points:visiblePoints,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,
-      memory:{...renderer.info.memory},drawCalls:renderer.info.render.calls,arrays:cache.size,
+      memory:{...renderer.info.memory},drawCalls:renderer.info.render.calls,drawnPoints:renderer.info.render.points,arrays:cache.size,
       bytes:[...cache.values()].reduce((s,a)=>s+a.byteLength,0),time:lastMs,method:state.id,mode:state.mode,
       alpha:state.alpha,observer:track?.label,eyePositions:current.map(model=>panelCamera(model).position.toArray()),
       shownMethods:current.map(model=>model.id),shownColors:current.map(model=>model.key),cameraOverlay:cameraLayer.stats(),
@@ -665,7 +686,9 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     },setCameraOverlay:cameraLayer.set,
     overlay:(label,on)=>{if(on)state.overlays.add(label);else state.overlays.delete(label);return refresh();},
     setPairs:(start,count)=>{const n=m.pairs?.count||0;start=THREE.MathUtils.clamp(Math.floor(start)||0,0,n);return set('pairs',[start,THREE.MathUtils.clamp(Math.floor(count)||0,0,n-start)]);},
-    setAlpha:a=>{if(m.capabilities.point_morph){state.alpha=THREE.MathUtils.clamp(+a,0,1);applyAlpha();}
+    setAlpha:a=>{if(m.capabilities.point_morph){state.alpha=THREE.MathUtils.clamp(+a,0,1);
+        if(state.alpha>0&&state.alpha<1)easeMotion();
+        applyAlpha();}
       else if(state.mode==='overlay'){state.crossfade=THREE.MathUtils.clamp(+a,0,1);applyAlpha();}},
     setCrossfade:a=>{state.crossfade=THREE.MathUtils.clamp(+a,0,1);applyAlpha();},
     setArrows:on=>set('arrows',Boolean(on)&&m.capabilities.displacement),
@@ -673,6 +696,6 @@ export async function createScene(container,m,apiNotify=()=>{}) {
     setWire:on=>set('wire',!!on),setROI:key=>set('roi',key||'all'),
     setSlab:value=>{state.slab=THREE.MathUtils.clamp(+value,0,1);applyClip();},
     setSource:(value,key)=>{state.sourceKey=key||null;return set('source',value);},
-    setPointSize:value=>{state.size=THREE.MathUtils.clamp(+value,.3,20);for(const model of current)model.points.material.size=state.size;},
+    setPointSize:value=>{redraw=true;state.size=THREE.MathUtils.clamp(+value,.3,20);for(const model of current)model.points.material.size=state.size;},
     reset:all};
 }

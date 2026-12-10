@@ -7,21 +7,23 @@
         "path": "data/integrated/court-local-pre.bin",
         "dtype": "float32",
         "endianness": "little",
-        "count": 254854,
+        "count": 8446227,
         "stride": 12,
-        "bytes": 3058248,
+        "bytes": 101354724,
         "bounds": [
           [
-            -3.4506309032440186,
-            0.10455404967069626,
-            -5.806856632232666
+            -3.476158857345581,
+            0.05013134703040123,
+            -5.847311496734619
           ],
           [
-            2.3880674839019775,
-            3.010821580886841,
-            -1.2512515783309937
+            2.413351058959961,
+            3.0118777751922607,
+            -0.8657286763191223
           ]
-        ]
+        ],
+        "codec": "gzip",
+        "encoded_bytes": 89551047
       }
     },
     {
@@ -31,21 +33,23 @@
         "path": "data/integrated/court-local-raw.bin",
         "dtype": "float32",
         "endianness": "little",
-        "count": 254854,
+        "count": 8446227,
         "stride": 12,
-        "bytes": 3058248,
+        "bytes": 101354724,
         "bounds": [
           [
-            -6.248100280761719,
-            -0.35095515847206116,
-            -8.395010948181152
+            -6.286897659301758,
+            -0.4142949879169464,
+            -8.453856468200684
           ],
           [
-            2.362438917160034,
-            4.102493762969971,
-            -1.685623049736023
+            2.377229690551758,
+            4.104590892791748,
+            -1.0995758771896362
           ]
-        ]
+        ],
+        "codec": "gzip",
+        "encoded_bytes": 89603866
       }
     },
     {
@@ -55,21 +59,23 @@
         "path": "data/integrated/court-local-k.bin",
         "dtype": "float32",
         "endianness": "little",
-        "count": 254854,
+        "count": 8446227,
         "stride": 12,
-        "bytes": 3058248,
+        "bytes": 101354724,
         "bounds": [
           [
-            -6.248068332672119,
-            -0.35145699977874756,
-            -8.395379066467285
+            -6.286861896514893,
+            -0.41407880187034607,
+            -8.453763961791992
           ],
           [
-            2.3624532222747803,
-            4.092764377593994,
-            -1.678749442100525
+            2.376891851425171,
+            4.094839096069336,
+            -1.0995967388153076
           ]
-        ]
+        ],
+        "codec": "gzip",
+        "encoded_bytes": 89597854
       }
     }
   ],
@@ -79,45 +85,59 @@
       "path": "data/integrated/court-local-rgb.bin",
       "dtype": "uint8",
       "endianness": "little",
-      "count": 254854,
+      "count": 8446227,
       "stride": 3,
-      "bytes": 764562
+      "bytes": 25338681,
+      "codec": "gzip",
+      "encoded_bytes": 19560610
     },
     "uv": {
       "path": "data/integrated/court-local-uv.bin",
       "dtype": "uint16",
       "endianness": "little",
-      "count": 254854,
+      "count": 8446227,
       "stride": 4,
-      "bytes": 1019416
+      "bytes": 33784908,
+      "codec": "gzip",
+      "encoded_bytes": 13193092
     },
     "frame": {
       "path": "data/integrated/court-local-frame.bin",
       "dtype": "uint16",
       "endianness": "little",
-      "count": 254854,
+      "count": 8446227,
       "stride": 2,
-      "bytes": 509708
+      "bytes": 16892454,
+      "codec": "gzip",
+      "encoded_bytes": 16733
     },
     "window": {
       "path": "data/integrated/court-local-window.bin",
       "dtype": "uint8",
       "endianness": "little",
-      "count": 254854,
+      "count": 8446227,
       "stride": 1,
-      "bytes": 254854
+      "bytes": 8446227,
+      "codec": "gzip",
+      "encoded_bytes": 8265
     },
     "lambda": {
       "path": "data/integrated/court-local-lambda.bin",
       "dtype": "float32",
       "endianness": "little",
-      "count": 254854,
+      "count": 8446227,
       "stride": 4,
-      "bytes": 1019416,
+      "bytes": 33784908,
       "bounds": [
-        0.00021446966275107116,
-        0.999836266040802
-      ]
+        [
+          0.00021266448311507702
+        ],
+        [
+          0.9998566508293152
+        ]
+      ],
+      "codec": "gzip",
+      "encoded_bytes": 28815378
     }
   },
   "identity": {
@@ -126,11 +146,13 @@
       "path": "data/integrated/court-local-identity.bin",
       "dtype": "uint16",
       "endianness": "little",
-      "count": 254854,
+      "count": 8446227,
       "stride": 6,
-      "bytes": 1529124
+      "bytes": 50677362,
+      "codec": "gzip",
+      "encoded_bytes": 12986982
     },
-    "sha256": "04138f10a7f85b032d8d31c1ca8720f49cb707cecff7f52b51fc718f45226e36"
+    "sha256": "7f904c83b811377e4f5f8b37766effc06bf4300d2864116c5526ffd5d15cf313"
   },
   "presentation": {
     "projection": "orthographic",
@@ -187,5 +209,6 @@
   "capabilities": {
     "point_morph": true
   },
-  "photo": null
+  "photo": null,
+  "interactive_preview_points": 254854
 }
